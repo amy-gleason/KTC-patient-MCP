@@ -29,6 +29,28 @@
         {"code": "SBY-004", "name": "Trowulan Historical Site", "price": 239, "duration": "approx. 6.5 hrs", "times": ["8:30 AM–3:00 PM", "9:30 AM–4:00 PM"], "desc": "Excavated site, Trowulan Museum, a 14th-century gateway at Kraton, and Candi Tikus temple remains."},
         {"code": "SBY-V08", "name": "Surabaya Full Day Private Van", "price": 1299, "price_note": "per vehicle, up to 6 guests; only one guest needs to order", "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"], "desc": "Custom itinerary with driver and English-speaking guide; entrance fees extra.", "excluded_from_your_world_package": true}
       ]
+    },
+    "SEM": {
+      "port": "Semarang (Java), Indonesia",
+      "date": "2027-03-23",
+      "checked": "2026-12-21",
+      "available_for": ["Amy", "Michael"],
+      "excursions": [
+        {"code": "SEM-002", "name": "Fascinating Borobudur", "price": 239, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–4:00 PM"], "desc": "Visit UNESCO-listed Borobudur, learn about its abandonment and pilgrimage pathway, and visit a batik and silver-jewelry workshop."},
+        {"code": "SEM-003", "name": "Highlights of Semarang", "price": 139, "duration": "approx. 5.5 hrs", "times": ["8:00 AM–1:15 PM", "9:00 AM–2:15 PM"], "desc": "Grand Mosque photo stop, Old City, Sam Poo Kong temple, drive past Simpang Square, refreshments in a colonial building, and Blenduk Church exterior (under renovation).", "note": "Not available to wheelchair users."},
+        {"code": "SEM-004", "name": "Vintage Train & Plantation", "price": 239, "duration": "approx. 7.5 hrs", "times": ["7:30 AM–2:30 PM"], "desc": "Railway museum, steam train through Central Java hills, coffee plantation, buffet lunch and coffee."},
+        {"code": "SEM-005", "name": "Semarang & Ancient Hilltop Temples", "price": 179, "duration": "approx. 6.5 hrs", "times": ["8:00 AM–2:30 PM"], "desc": "Horseback ride on a forest trail to Hindu temples, history and views, and lunch at a highland resort."},
+        {"code": "SEM-1CT", "name": "Chef-Led Javanese Culinary Experience", "price": 339, "duration": "approx. 6.5 hrs", "times": ["7:30 AM–1:30 PM"], "desc": "Up to 18 guests with an onboard chef instructor; coffee plantation and herb garden, palm nectar harvest, coffee roasting and tasting, candy, traditional jamu, cooking demonstration and Javanese lunch."}
+      ],
+      "private_vehicles": [
+        {"code": "SEM-C04", "name": "Half Day Private Car", "price": 669, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"]},
+        {"code": "SEM-C08", "name": "Full Day Private Car", "price": 799, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "SEM-V04", "name": "Half Day Private Van", "price": 999, "capacity": 8, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"]},
+        {"code": "SEM-V08", "name": "Full Day Private Van", "price": 1299, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "SEM-M04", "name": "Half Day Private Minibus", "price": 1559, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"]},
+        {"code": "SEM-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
