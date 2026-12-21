@@ -17,6 +17,18 @@
         {"code": "CEL-011", "name": "Best of North Bali", "time": "7:30 AM–4:00 PM", "price": 209, "desc": "Lakeside temple, mountain market, Balinese meal and scenic drive."},
         {"code": "CEL-1CT", "name": "Chef-Led Balinese Farm & Table Retreat", "time": "10:00 AM–2:00 PM", "price": 359, "desc": "Chef-led rice-field and plantation visit; lunch at Zen Resort Bali."}
       ]
+    },
+    "SBY": {
+      "port": "Surabaya (Java), Indonesia",
+      "date": "2027-03-22",
+      "checked": "2026-12-21",
+      "available_for": ["Amy", "Michael"],
+      "excursions": [
+        {"code": "SBY-001", "name": "Surabaya's Heritage", "price": 189, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–1:00 PM", "9:30 AM–2:00 PM", "12:00 PM–4:30 PM"], "desc": "Kampoeng Lawas Maspati village, the 1945 Battle of Surabaya memorial, and a resort used as Japanese headquarters in WWII."},
+        {"code": "SBY-002", "name": "City Sights & Flavors", "price": 299, "duration": "approx. 6.5 hrs", "times": ["9:00 AM–3:00 PM", "10:00 AM–4:00 PM"], "desc": "Village and memorial, then dining at the colonial-style Majapahit Hotel."},
+        {"code": "SBY-004", "name": "Trowulan Historical Site", "price": 239, "duration": "approx. 6.5 hrs", "times": ["8:30 AM–3:00 PM", "9:30 AM–4:00 PM"], "desc": "Excavated site, Trowulan Museum, a 14th-century gateway at Kraton, and Candi Tikus temple remains."},
+        {"code": "SBY-V08", "name": "Surabaya Full Day Private Van", "price": 1299, "price_note": "per vehicle, up to 6 guests; only one guest needs to order", "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"], "desc": "Custom itinerary with driver and English-speaking guide; entrance fees extra.", "excluded_from_your_world_package": true}
+      ]
     }
   }
 }
