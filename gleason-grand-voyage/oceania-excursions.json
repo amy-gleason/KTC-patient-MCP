@@ -90,6 +90,33 @@
         {"code": "HCH-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "CRH": {
+      "port": "Cam Ranh, Vietnam",
+      "date": "2027-03-28",
+      "checked": "2026-12-21",
+      "available_for": ["Amy", "Michael"],
+      "note": "Replaces Nha Trang; most tours visit Nha Trang.",
+      "excursions": [
+        {"code": "CRH-001", "name": "Nha Trang Ancient Civilizations", "price": 119, "duration": "approx. 6.5 hrs", "times": ["10:30 AM–4:30 PM"], "desc": "Long Son Pagoda's hilltop Buddha, Po Nagar Cham Towers, Dam Market, beach with a coconut drink, and XQ silk embroidery. ~2h easy-to-moderate walking.", "note": "Not available to wheelchair guests; remove shoes inside the towers."},
+        {"code": "CRH-002", "name": "Guided Pedicab Ride Through Nha Trang", "price": 89, "duration": "approx. 5.5 hrs", "times": ["10:00 AM–3:30 PM", "12:00 PM–5:30 PM"], "desc": "Individual pedicab, narrated by headphones, along the Tran Phu coastal boulevard with photo stops and Dam Market. Guests may stay in town and return by taxi at their own expense."},
+        {"code": "CRH-003", "name": "Nha Trang's Rural Life", "price": 119, "duration": "approx. 5.5 hrs", "times": ["10:00 AM–3:30 PM", "12:00 PM–5:30 PM"], "desc": "Countryside, temple, market and family visits — squid drying, Buddhist monks and nuns, and coffee or coconut juice. Limited walking.", "note": "Collapsible wheelchair possible if guest can board coach and has a companion. Cover knees and shoulders at the temple."},
+        {"code": "CRH-004", "name": "UNESCO World Bio-Sphere", "price": 139, "duration": "approx. 6.5 hrs", "times": ["10:00 AM–4:00 PM"], "desc": "Shell-decorated Tu Van Pagoda, Nui Chua National Park UNESCO biosphere, vineyard and agricultural photo stops, a coastal coral reef, Vinh Hy Bay and a seafood lunch in a fishing village."},
+        {"code": "CRH-GL1", "name": "Life on the River", "price": 189, "duration": "approx. 5.5 hrs", "times": ["10:00 AM–3:30 PM"], "desc": "Nha Trang neighborhoods, Po Nagar Cham Towers, a Cai River cruise, a whale-shrine photo stop, a rush-mat weaving family and a countryside house with refreshment. ~1h walking/standing on uneven surfaces; three steps onto/off the boat.", "note": "Not available to wheelchair guests; may not suit those with mobility concerns."},
+        {"code": "CRH-WT1", "name": "Leisure Biking & Cooking Experience", "price": 259, "duration": "approx. 7 hrs", "times": ["10:00 AM–4:45 PM"], "desc": "A leisurely countryside bicycle ride to Memento Country House, a hands-on Vietnamese finger-food cooking class and a meal.", "note": "Not available to wheelchair guests; those with mobility concerns should assess ability and stamina."},
+        {"code": "CRH-WT2", "name": "Relax and Immerse in Mud", "price": 249, "duration": "approx. 7 hrs", "times": ["10:00 AM–4:45 PM"], "desc": "Scenic drive to Nha Trang, Po Nagar Cham Tower, an outdoor spa with mineral mud baths and hot springs, a waterfall rinse and a possible pool.", "note": "Not available to wheelchair guests; those with mobility concerns should assess ability and stamina."}
+      ],
+      "private_vehicles": [
+        {"code": "CRH-C04", "name": "Half Day Private Car", "price": 589, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM"]},
+        {"code": "CRH-C08", "name": "Full Day Private Car", "price": 799, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["10:00 AM–6:00 PM"]},
+        {"code": "CRH-V04", "name": "Half Day Private Van", "price": 799, "capacity": 4, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM"]},
+        {"code": "CRH-V08", "name": "Full Day Private Van", "price": 999, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["10:00 AM–6:00 PM"]},
+        {"code": "CRH-M04A", "name": "Half Day Private Minibus (smaller)", "price": 1199, "capacity": 10, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM"]},
+        {"code": "CRH-M04", "name": "Half Day Private Minibus", "price": 1449, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM"]},
+        {"code": "CRH-M08A", "name": "Full Day Private Minibus (smaller)", "price": 1499, "capacity": 10, "duration": "approx. 8.5 hrs", "times": ["10:00 AM–6:00 PM"]},
+        {"code": "CRH-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["10:00 AM–6:00 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
