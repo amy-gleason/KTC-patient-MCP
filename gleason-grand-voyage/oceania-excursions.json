@@ -51,6 +51,41 @@
         {"code": "SEM-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "HCH": {
+      "port": "Ho Chi Minh City (Saigon), Vietnam",
+      "date": "2027-03-26",
+      "checked": "2026-12-21",
+      "available_for": ["Amy", "Michael"],
+      "excursions": [
+        {"code": "HCH-001", "name": "Highlights of Saigon", "price": 109, "duration": "approx. 5.5 hrs", "times": ["2:00 PM–7:00 PM"], "desc": "Cholon/Giac Lam Pagoda, Reunification Palace and French colonial landmarks including Notre-Dame Cathedral and Central Post Office. About 3h walking.", "note": "Collapsible wheelchair possible if guest can board coach and has a companion. Knees and shoulders covered; shoes removed at temples/pagodas."},
+        {"code": "HCH-001OE", "name": "Oceania Exclusive: Highlights of Saigon", "price": 219, "duration": "approx. 5.5 hrs", "times": ["2:00 PM–7:00 PM"], "desc": "Same core landmarks as HCH-001, with a small group of 10–16 guests."},
+        {"code": "HCH-002", "name": "Mekong River Delta", "price": 139, "duration": "approx. 7.5 hrs", "times": ["1:00 PM–8:00 PM"], "desc": "Vinh Trang Temple, delta cruise, Thoi Son Island, honey tea and fruit, folk music, traditional meal and a sampan through the canals.", "note": "Not available for wheelchair users or guests with mobility concerns (local boat boarding)."},
+        {"code": "HCH-002OE", "name": "Oceania Exclusive: Mekong River Delta", "price": 219, "duration": "approx. 7.5 hrs", "times": ["1:00 PM–8:00 PM"], "desc": "Same core itinerary as HCH-002, with 10–16 guests."},
+        {"code": "HCH-003", "name": "Cu Chi Tunnels", "price": 109, "duration": "approx. 5.5 hrs", "times": ["1:00 PM–6:00 PM"], "desc": "Explore the historic tunnels and learn about wartime life and construction.", "note": "Not available for wheelchair users or those with walking/mobility concerns; not recommended for claustrophobia."},
+        {"code": "HCH-003OE", "name": "Oceania Exclusive: Cu Chi Tunnels", "price": 219, "duration": "approx. 5.5 hrs", "times": ["1:00 PM–6:00 PM"], "desc": "Same core tour as HCH-003, with 10–16 guests."},
+        {"code": "HCH-004", "name": "Good Morning Vietnam", "price": 189, "duration": "approx. 7.5 hrs", "times": ["1:45 PM–8:45 PM"], "desc": "Narrated drive past Vietnam War sites, War Remnants Museum, a local meal and the Mangrove Commando Tunnel in Nhon Trach.", "note": "Not available for wheelchair users or those with walking/mobility concerns; not recommended for claustrophobia."},
+        {"code": "HCH-004OE", "name": "Oceania Exclusive: Good Morning Vietnam", "price": 269, "duration": "approx. 7.5 hrs", "times": ["1:45 PM–8:45 PM"], "desc": "Same core itinerary as HCH-004, with 10–16 guests."},
+        {"code": "HCH-005", "name": "Folkloric Show", "price": 139, "duration": "approx. 2 hrs", "times": ["3:00 PM–4:45 PM"], "desc": "Costumed dancers and musicians perform Vietnamese folkloric music and dance.", "note": "Collapsible wheelchair possible if guest can board coach and has a companion."},
+        {"code": "HCH-007", "name": "Cu Chi Tunnels & Fruit Gardens", "price": 139, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"], "desc": "Tunnels with video and dioramas, optional passage through a narrow tunnel, a tropical fruit farm and rubber tapping.", "note": "Lower tunnels can be dirty; optional firing range has a charge."},
+        {"code": "HCH-008", "name": "Panoramic Saigon", "price": 109, "duration": "approx. 2.5 hrs", "times": ["2:00 PM–4:30 PM"], "desc": "Drive past Notre-Dame, city hall, Ben Thanh Market and the Rex Hotel. Designed for guests who do not wish to walk; two brief photo stops, window seats."},
+        {"code": "HCH-009", "name": "An Evening Out in Saigon", "price": 259, "duration": "approx. 4.5 hrs", "times": ["6:30 PM–10:30 PM"], "desc": "Rooftop appetizers and a folkloric show at a luxury hotel, followed by a Vietnamese dinner elsewhere. Limited walking."},
+        {"code": "HCH-010", "name": "Mekong River Life in Depth", "price": 269, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"], "desc": "Orchard fruit tasting, sampan through the delta and a floating market near Cai Be, a riverside village, water-hyacinth weaving and a seafood lunch.", "note": "Limited to six guests; about 2h drive each way."},
+        {"code": "HCH-GL1", "name": "Saigon Alleys Through the Eyes of Loc", "price": 289, "duration": "approx. 5.5 hrs", "times": ["1:30 PM–7:00 PM"], "desc": "Ride on the back of a vintage scooter through District 4 alleys; visit a century-old Chinese apartment, a family coffee shop and a painter."},
+        {"code": "HCH-GL2", "name": "Chinatown Then and Now", "price": 149, "duration": "approx. 5.5 hrs", "times": ["1:30 PM–7:00 PM"], "desc": "Cholon back streets, a Buddhist temple, a Chinese pagoda, a market and a local café."},
+        {"code": "HCH-GL3", "name": "Saigon Through Eyes of a Local", "price": 159, "duration": "approx. 4.5 hrs", "times": ["2:00 PM–6:00 PM"], "desc": "Cao Dai temple and beliefs, a vegetarian cooking demonstration and meal."},
+        {"code": "HCH-WT1", "name": "Saigon & Yoga at a City Park", "price": 139, "duration": "approx. 6.5 hrs", "times": ["2:00 PM–8:00 PM"], "desc": "Outdoor yoga with an instructor, Giac Lam Pagoda, Reunification Palace, Notre-Dame and city hall. About 3h easy-to-moderate activity.", "note": "Not recommended for wheelchair users."},
+        {"code": "HCH-WT2", "name": "Saigonese Organic Food Tasting", "price": 229, "duration": "approx. 4.5 hrs", "times": ["1:30 PM–5:30 PM"], "desc": "Organic Vietnamese tea tasting with the shop owner and a vegetarian meal at Hum. About 2h easy-to-moderate activity and steps.", "note": "Not recommended for wheelchair users."}
+      ],
+      "private_vehicles": [
+        {"code": "HCH-C04", "name": "Half Day Private Car", "price": 589, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:00 PM"]},
+        {"code": "HCH-C08", "name": "Full Day Private Car", "price": 799, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"]},
+        {"code": "HCH-V04", "name": "Half Day Private Van", "price": 799, "capacity": 6, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:00 PM"]},
+        {"code": "HCH-V08", "name": "Full Day Private Van", "price": 999, "capacity": 6, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"]},
+        {"code": "HCH-M04", "name": "Half Day Private Minibus", "price": 1499, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:00 PM"]},
+        {"code": "HCH-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["1:00 PM–9:00 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
