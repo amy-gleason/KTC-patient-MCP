@@ -1,0 +1,22 @@
+{
+  "_note": "Real Oceania shore excursions as pulled from Amy's Oceania account (My Account -> Shore Excursions), pasted by Amy. Authoritative. Prices per person in USD unless noted; times are local. Availability 'Available for Amy' when checked. Add ports as Amy sends them.",
+  "ports": {
+    "CEL": {
+      "port": "Bali (Celukan Bawang), Indonesia",
+      "date": "2027-03-21",
+      "checked": "2026-12-21",
+      "excursions": [
+        {"code": "CEL-001", "name": "Brahmavihara & Hot Springs", "time": "7:45 AM–2:15 PM", "price": 229, "desc": "Buddhist temple, miniature Borobudur and Banjar hot springs."},
+        {"code": "CEL-002", "name": "Highlights of Singaraja", "time": "7:30 AM–2:15 PM", "price": 249, "desc": "Royal palace, library museum, Chinese temple and traditional market."},
+        {"code": "CEL-003", "name": "Rice Terraces & Temple Visit", "time": "7:30 AM–3:00 PM", "price": 229, "desc": "Rice terraces, organic growing, Brahmavihara temple and local shopping."},
+        {"code": "CEL-004", "name": "Sea, Sun and Relaxation", "time": "10:00 AM–3:30 PM", "price": 209, "desc": "Taman Sari beachfront resort, sea or infinity-pool swimming and dining."},
+        {"code": "CEL-005", "name": "Singaraja Countryside", "time": "7:30 AM–2:30 PM", "price": 229, "desc": "Rice terraces, organic farm, inland meal and views over two lakes."},
+        {"code": "CEL-006", "name": "Heritage of North Bali", "time": "7:45 AM–2:15 PM", "price": 229, "desc": "Chinese and Hindu temples; Balinese heritage and colonial-era carvings."},
+        {"code": "CEL-009", "name": "Escape to Nature: Plataran Menjangan Resort", "time": "7:45 AM–2:15 PM", "price": 249, "desc": "Forest trek or birdwatching, dining, swimming or snorkeling at the resort."},
+        {"code": "CEL-010", "name": "Celukan Bawang On Your Own", "time": "10:00 AM–2:00 PM", "price": 89, "desc": "Coastal village drive and free time at Lovina Beach and local cafés."},
+        {"code": "CEL-011", "name": "Best of North Bali", "time": "7:30 AM–4:00 PM", "price": 209, "desc": "Lakeside temple, mountain market, Balinese meal and scenic drive."},
+        {"code": "CEL-1CT", "name": "Chef-Led Balinese Farm & Table Retreat", "time": "10:00 AM–2:00 PM", "price": 359, "desc": "Chef-led rice-field and plantation visit; lunch at Zen Resort Bali."}
+      ]
+    }
+  }
+}
