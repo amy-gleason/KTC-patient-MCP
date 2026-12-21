@@ -55,8 +55,11 @@
     "HCH": {
       "port": "Ho Chi Minh City (Saigon), Vietnam",
       "date": "2027-03-26",
+      "overnight": true,
+      "dates": ["2027-03-26", "2027-03-27"],
       "checked": "2026-12-21",
       "available_for": ["Amy", "Michael"],
+      "two_day_note": "Overnight in port. Most tours run BOTH days: Mar 26 with afternoon/evening departures (times shown on each tour) and Mar 27 with morning departures. Day 2 (Mar 27) morning times: HCH-001 8 AM–1 PM; HCH-001OE 8 AM–1 PM; HCH-002 7 AM–2 PM; HCH-002OE 7 AM–2 PM; HCH-003 7:30 AM–12:30 PM; HCH-003OE 7:30 AM–12:30 PM; HCH-004 7:30 AM–2:30 PM; HCH-004OE 7:30 AM–2:30 PM; HCH-005 10–11:45 AM; HCH-007 8 AM–4 PM; HCH-008 8:30–11 AM; HCH-010 7 AM–3 PM; HCH-GL1 8 AM–1:30 PM; HCH-GL2 8 AM–1:30 PM; HCH-GL3 10 AM–2 PM; HCH-WT1 7:30 AM–1:30 PM; private vehicles half-day 7–11 AM, full-day 7 AM–3 PM. Day-1 only: HCH-009 (evening). Day-2 only: HCH-WT3 (Tai Chi). HCH-WT2 was CLOSED on Mar 27.",
       "excursions": [
         {"code": "HCH-001", "name": "Highlights of Saigon", "price": 109, "duration": "approx. 5.5 hrs", "times": ["2:00 PM–7:00 PM"], "desc": "Cholon/Giac Lam Pagoda, Reunification Palace and French colonial landmarks including Notre-Dame Cathedral and Central Post Office. About 3h walking.", "note": "Collapsible wheelchair possible if guest can board coach and has a companion. Knees and shoulders covered; shoes removed at temples/pagodas."},
         {"code": "HCH-001OE", "name": "Oceania Exclusive: Highlights of Saigon", "price": 219, "duration": "approx. 5.5 hrs", "times": ["2:00 PM–7:00 PM"], "desc": "Same core landmarks as HCH-001, with a small group of 10–16 guests."},
@@ -75,7 +78,8 @@
         {"code": "HCH-GL2", "name": "Chinatown Then and Now", "price": 149, "duration": "approx. 5.5 hrs", "times": ["1:30 PM–7:00 PM"], "desc": "Cholon back streets, a Buddhist temple, a Chinese pagoda, a market and a local café."},
         {"code": "HCH-GL3", "name": "Saigon Through Eyes of a Local", "price": 159, "duration": "approx. 4.5 hrs", "times": ["2:00 PM–6:00 PM"], "desc": "Cao Dai temple and beliefs, a vegetarian cooking demonstration and meal."},
         {"code": "HCH-WT1", "name": "Saigon & Yoga at a City Park", "price": 139, "duration": "approx. 6.5 hrs", "times": ["2:00 PM–8:00 PM"], "desc": "Outdoor yoga with an instructor, Giac Lam Pagoda, Reunification Palace, Notre-Dame and city hall. About 3h easy-to-moderate activity.", "note": "Not recommended for wheelchair users."},
-        {"code": "HCH-WT2", "name": "Saigonese Organic Food Tasting", "price": 229, "duration": "approx. 4.5 hrs", "times": ["1:30 PM–5:30 PM"], "desc": "Organic Vietnamese tea tasting with the shop owner and a vegetarian meal at Hum. About 2h easy-to-moderate activity and steps.", "note": "Not recommended for wheelchair users."}
+        {"code": "HCH-WT2", "name": "Saigonese Organic Food Tasting", "price": 229, "duration": "approx. 4.5 hrs", "times": ["1:30 PM–5:30 PM"], "desc": "Organic Vietnamese tea tasting with the shop owner and a vegetarian meal at Hum. About 2h easy-to-moderate activity and steps.", "note": "Not recommended for wheelchair users. Available Mar 26 only — closed Mar 27."},
+        {"code": "HCH-WT3", "name": "Saigon Taichi", "price": 139, "duration": "approx. 4.5 hrs", "times": ["Mar 27: 8:00 AM–12:00 PM"], "desc": "Tai chi with a master in a city park, then a vegetarian organic breakfast at BioGarten. About 2h easy-to-moderate activity and some steps.", "note": "Day 2 (Mar 27) only. Not recommended for wheelchair users."}
       ],
       "private_vehicles": [
         {"code": "HCH-C04", "name": "Half Day Private Car", "price": 589, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:00 PM"]},
