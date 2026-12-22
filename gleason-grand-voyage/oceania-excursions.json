@@ -305,6 +305,29 @@
         {"code": "MUA-M08A", "name": "Full Day Private Minibus (larger)", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["11:00 AM–7:00 PM"], "note": "Capacity not separately listed; matched to the half-day MUA-M04A (15)."}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "KOT": {
+      "port": "Kota Kinabalu (Borneo), Malaysia",
+      "date": "2027-04-09",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3. Listed tour departure times often differ from the stated tour length; where a half-day private vehicle lists a 7:30 AM start, the generic fine print says half-day departures must be 8–9 AM or after 1 PM — confirm with the onboard Destination Manager. Bring local currency (Malaysian ringgit) for the handicraft market; most vendors don't take US dollars.",
+      "excursions": [
+        {"code": "KOT-002", "name": "Kota Kinabalu City", "price": 109, "duration": "approx. 4.5 hrs", "times": ["8:00 AM–12:00 PM"], "desc": "A Tun Mustapha high-rise photo stop, the Sabah State Museum and adjacent Heritage Village longhouses, a Sabah State Mosque photo stop and a handicraft market.", "note": "~1½h easy walking with some uneven surfaces and steps; not available to wheelchair guests. Cameras and big bags prohibited in the museum (stored at entrance); shoes customarily removed in Heritage Village houses. Bring ringgit for the market."},
+        {"code": "KOT-003", "name": "Kota Kinabalu Panoramic Drive", "price": 99, "duration": "approx. 3.5 hrs", "times": ["8:30 AM–12:00 PM"], "desc": "An air-conditioned city drive with photo stops at the waterfront city mosque and the Tun Mustapha high-rise, passing the Buddhist Pu Tuo Si temple, with a drink at Tanjung Aru Beach. Essentially a drive plus two photo stops.", "note": "Lowest-effort option. Wheelchair guests need a collapsible chair, must board/exit the coach independently and bring an able-bodied companion."},
+        {"code": "KOT-007", "name": "Tribal Cultures & City Highlights", "price": 179, "duration": "approx. 6.5 hrs", "times": ["7:30 AM–2:00 PM"], "desc": "Tun Mustapha and city mosque photo stops, then the Mari Mari Cultural Village — replica homes of five ethnic tribes, fire-starting/cooking/tattooing demonstrations, a cultural performance and a traditional lunch. Meal included.", "note": "~2½h easy-to-moderate walking on uneven natural surfaces and steps; not available to wheelchair guests. The cultural highlight of the port."},
+        {"code": "KOT-009", "name": "Klias Mangrove Cruise", "price": 139, "duration": "approx. 6.5 hrs", "times": ["7:45 AM–2:15 PM"], "desc": "A cruise of the protected Klias Wetland watching for proboscis monkeys, eagles, crocodiles and long-tailed macaques, with a buffet lunch at base camp. Wildlife sightings not guaranteed.", "note": "Not available to wheelchair guests; some inclines and uneven surfaces, and you must step in/out of the boat. Bring sun protection, insect repellent and a towel."}
+      ],
+      "private_vehicles": [
+        {"code": "KOT-C04", "name": "Half Day Private Car", "price": 499, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Listed 7:30 AM, but generic fine print says half-day departures must be 8–9 AM or after 1 PM; confirm with the Destination Manager onboard."},
+        {"code": "KOT-C08", "name": "Full Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"], "note": "Capacity not independently checked; matched to the half-day car (2)."},
+        {"code": "KOT-V04", "name": "Half Day Private Van", "price": 699, "capacity": 4, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Listed 7:30 AM, but half-day fine print says depart 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "KOT-V04A", "name": "Half Day Private Van (larger)", "price": 899, "capacity": 8, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Listed 7:30 AM, but half-day fine print says depart 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "KOT-V08", "name": "Full Day Private Van", "price": 899, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "KOT-V08A", "name": "Full Day Private Van (larger)", "price": 1199, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary at your own pace with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded. Vehicles are limited."
     }
   }
 }
