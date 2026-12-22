@@ -328,6 +328,27 @@
         {"code": "KOT-V08A", "name": "Full Day Private Van (larger)", "price": 1199, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary at your own pace with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded. Vehicles are limited."
+    },
+    "PO1": {
+      "port": "Puerto Princesa, Palawan, Philippines",
+      "date": "2027-04-10",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3. Gateway to Palawan. The marquee trip is the UNESCO Underground River (PO1-001). Limited local tourism infrastructure and boats, so waits are possible and several tours involve wet landings / getting in and out of boats.",
+      "excursions": [
+        {"code": "PO1-001", "name": "St. Paul Underground River", "price": 219, "duration": "approx. 6.5 hrs", "times": ["11:30 AM–6:00 PM"], "desc": "An outrigger canoe about two miles into the UNESCO-listed subterranean river cave — formations, chambers, waterfalls and cave wildlife. Oceania Select; meal included.", "note": "~875 yd / 800 m walking, sometimes uneven, with steps on/off coach and boats and a wet landing at Sabang Beach. Unsuitable for motion sickness, limited mobility or wheelchair users. Wear flat shoes that can get wet. Limited boats may mean waiting."},
+        {"code": "PO1-002", "name": "Puerto Princesa Highlights", "price": 109, "duration": "approx. 4 hrs", "times": ["12:15 PM–4:00 PM"], "desc": "The cathedral, the Plaza Cuartel WWII memorial, the Iwahig open-air prison and penal farm, and the Palawan Special Battalion WWII Memorial Museum and heritage center.", "note": "~2h walking/standing, sometimes uneven, with dozens of steps and repeated coach boarding. Unsuitable for wheelchair users or limited mobility; sequence may vary."},
+        {"code": "PO1-003", "name": "Swim & Enjoy Cowrie Island", "price": 179, "duration": "approx. 4.5 hrs", "times": ["12:00 PM–4:30 PM"], "desc": "A boat to Cowrie Island for beach time, swimming and optional snorkeling; gear available, marine life not guaranteed.", "note": "~8 steps at Sta. Lourdes Wharf and Pandan Island; must get in/off the boat with little or no assistance. Unsuitable for seasickness, limited mobility or wheelchair users. Water activities at own risk — must be a comfortable swimmer and cope with occasional currents. Bring swimsuit, towel, sunscreen and beach shoes."},
+        {"code": "PO1-004", "name": "Local Escapade", "price": 129, "duration": "approx. 3.5 hrs", "times": ["2:30 PM–5:30 PM"], "desc": "A motorized-tricycle ride with local commentary: Plaza Cuartel, a cathedral photo stop, the Battalion Memorial Museum, and free time at the market and bayside promenade.", "note": "The 12:30–3:30 PM departure was CLOSED; 2:30–5:30 PM was available. Limited capacity; non-air-conditioned tricycles seat 2–3 and engines can be loud. Minimal walking, a few steps at the market; not wheelchair friendly."}
+      ],
+      "private_vehicles": [
+        {"code": "PO1-V04", "name": "Half Day Private Van", "price": 599, "capacity": 4, "duration": "approx. 4.5 hrs", "times": ["11:30 AM–3:30 PM"], "note": "Listed 11:30 AM, but generic fine print says half-day departures must be 8–9 AM or after 1 PM; confirm with the Destination Manager onboard."},
+        {"code": "PO1-V04A", "name": "Half Day Private Van (larger)", "price": 899, "capacity": 8, "duration": "approx. 4.5 hrs", "times": ["11:30 AM–3:30 PM"], "note": "Listed 11:30 AM, but half-day fine print says depart 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "PO1-V08", "name": "Full Day Private Van", "price": 799, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["11:30 AM–7:30 PM"]},
+        {"code": "PO1-V08A", "name": "Full Day Private Van (larger)", "price": 1099, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["11:30 AM–7:30 PM"]}
+      ],
+      "private_vehicle_note": "Customized itinerary with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded. Limited availability."
     }
   }
 }
