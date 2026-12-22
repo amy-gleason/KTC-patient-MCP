@@ -141,6 +141,42 @@
         {"code": "SIH-M08A", "name": "Full Day Private Minibus (larger)", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "LCH": {
+      "port": "Bangkok (Laem Chabang), Thailand",
+      "date": "2027-03-31",
+      "overnight": true,
+      "dates": ["2027-03-31", "2027-04-01"],
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Overnight in port. These are the Mar 31 (Day 1) listings; Apr 1 (Day 2) to be added if pulled. Laem Chabang is ~2 hrs from Bangkok and ~45 min from Pattaya, so full Bangkok tours are long days.",
+      "excursions": [
+        {"code": "LCH-001", "name": "Rayong Tropical Fruit Farm", "price": 139, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:18 PM"], "desc": "Ride through a fruit farm; fresh fruit, honey and som tam; rubber-tapping and beekeeping demonstrations."},
+        {"code": "LCH-002", "name": "Thailand's Ancient Capital: Ayutthaya", "price": 259, "duration": "approx. 10.5 hrs", "times": ["9:30 AM–7:30 PM"], "desc": "The excavated 14th-century Siamese capital, Buddhist temples and a nearby royal summer palace."},
+        {"code": "LCH-004", "name": "Wood Pavilion at Sanctuary of Truth", "price": 109, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:15 PM"], "desc": "The all-wood, no-nail sanctuary with carvings and sculptures; Gems Gallery silk stop on return. About 2h walking/standing on uneven ground with steps.", "note": "Not recommended for limited mobility or wheelchair users. Conservative dress: no sleeveless tops, shorts or slippers."},
+        {"code": "LCH-006", "name": "Bangkok IN A Day", "price": 269, "duration": "approx. 10.5 hrs", "times": ["9:30 AM–8:00 PM"], "desc": "Chao Phraya river cruise, Temple of Dawn, the Grand Palace and the Emerald Buddha Temple."},
+        {"code": "LCH-007", "name": "Scenes of Old Bangkok", "price": 249, "duration": "approx. 10.5 hrs", "times": ["9:30 AM–7:30 PM"], "desc": "Wat Suthat, the Democracy Monument and free shopping time for Thai silk and jewelry."},
+        {"code": "LCH-008", "name": "Bangkok On Your Own", "price": 129, "duration": "approx. 10.5 hrs", "times": ["9:45 AM–8:15 PM"], "desc": "Independent exploration with a map; scheduled drop-off/pick-up at Central World Plaza (alternative possible). Drive ~2¼h each way; duration subject to port hours."},
+        {"code": "LCH-011", "name": "The Ancient City", "price": 129, "duration": "approx. 6.5 hrs", "times": ["12:30 PM–7:00 PM"], "desc": "A theme park of replica Thai landmarks, temples, a palace and villages, explored by tram and on foot."},
+        {"code": "LCH-014", "name": "Bangkok Canals & The Artist House", "price": 259, "duration": "approx. 8.5 hrs", "times": ["9:45 AM–6:15 PM"], "desc": "Cruise the waterways, browse the Artist House at Khlong Bang Luang and see the Temple of Dawn."},
+        {"code": "LCH-016", "name": "Grand Palace & The Emerald Buddha", "price": 259, "duration": "approx. 9.5 hrs", "times": ["9:30 AM–7:00 PM"], "desc": "In-depth Grand Palace and Emerald Buddha Temple, royal history and the sacred statue with its seasonally changed robes."},
+        {"code": "LCH-018", "name": "Pattaya On Your Own", "price": 89, "duration": "approx. 6.5 hrs", "times": ["10:00 AM–4:00 PM"], "desc": "Escorted 45–60 min transfer, map and orientation; Central Festival Shopping Mall drop-off and ~4h free sightseeing/shopping."},
+        {"code": "LCH-020", "name": "Alcazar Cabaret Show", "price": 109, "duration": "approx. 4.5 hrs", "times": ["6:00 PM–10:00 PM"], "desc": "Costumes, music and dance; ~1h drive and a ~70-minute show with up to 17 acts."},
+        {"code": "LCH-021", "name": "Elephant Jungle Sanctuary", "price": 279, "duration": "approx. 4.5 hrs", "times": ["12:45 PM–4:45 PM"], "desc": "Visit rescued Asian elephants, feed them, watch bathing/play and learn about their behavior and communication."},
+        {"code": "LCH-023", "name": "Capture The Moment: Best Of Pattaya", "price": 289, "duration": "approx. 9.5 hrs", "times": ["10:00 AM–7:00 PM"], "desc": "Photo/selfie stops with expert-guide tips and local history; a traditional Thai lunch."},
+        {"code": "LCH-GG1", "name": "Go Green: Sea Turtle Conservation", "price": 169, "duration": "approx. 4.5 hrs", "times": ["1:00 PM–5:00 PM"], "desc": "A conservation center breeding endangered turtles for release; hatchling-survival and hawksbill/green-turtle life-cycle displays."},
+        {"code": "LCH-GL1", "name": "Go Local: Pattaya Floating Market", "price": 119, "duration": "approx. 3.5 hrs", "times": ["1:15 PM–4:45 PM"], "desc": "Browse merchandise, see boat vendors and a replica ancient floating market."},
+        {"code": "LCH-GL2", "name": "Go Local: Local Life Experience", "price": 189, "duration": "approx. 7.5 hrs", "times": ["9:45 AM–5:15 PM"], "desc": "Agricultural countryside, Klong Suan Market and a Buddhist temple among worshippers and pilgrims."},
+        {"code": "LCH-GL3", "name": "Go Local: Ang Sila Village & Nong Mon Bamboo ST", "price": 169, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–2:00 PM"], "desc": "Coastal signature products, Ang Sila stone mortars and pestles, and Nong Mon sticky-rice dessert."},
+        {"code": "LCH-WT1", "name": "Wellness: Tai Chi At Viharn Sien Park", "price": 129, "duration": "approx. 4.5 hrs", "times": ["1:45 PM–5:45 PM"], "desc": "Tai chi in a serene urban park; learn slow, fluid movements."}
+      ],
+      "private_vehicles": [
+        {"code": "LAC-C04", "name": "Half Day Private Car", "price": 509, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–1:30 PM"], "note": "Half-day private tours must depart 8–9 AM or after 1 PM; exact timing discussed onboard."},
+        {"code": "LAC-C08", "name": "Full Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]},
+        {"code": "LAC-V04", "name": "Half Day Private Van", "price": 699, "capacity": 6, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–1:30 PM"], "note": "Half-day private tours must depart 8–9 AM or after 1 PM; exact timing discussed onboard."},
+        {"code": "LAC-V08", "name": "Full Day Private Van", "price": 999, "capacity": 6, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
