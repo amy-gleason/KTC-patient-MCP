@@ -178,6 +178,29 @@
         {"code": "LAC-V08", "name": "Full Day Private Van", "price": 999, "capacity": 6, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "KOS": {
+      "port": "Ko Samui, Thailand",
+      "date": "2027-04-02",
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "excursions": [
+        {"code": "KOS-001", "name": "Ko Samui Discovery", "price": 229, "duration": "approx. 6.5 hrs", "times": ["9:30 AM–3:30 PM"], "desc": "Scenic coastal drive, the Big Buddha (Wat Phra Yai) and Plai Laem temples, and a Thai-themed lunch at a beach resort.", "note": "Moderate walking; temple dress required — no cut-offs or sleeveless shirts."},
+        {"code": "KOS-001OE", "name": "Oceania Exclusive: Ko Samui Discovery", "price": 299, "duration": "approx. 6.5 hrs", "times": ["10:00 AM–4:00 PM"], "desc": "The same temples and beach-resort lunch as KOS-001, in an Oceania Exclusive small group."},
+        {"code": "KOS-003", "name": "Ko Samui Highlights", "price": 169, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–2:00 PM"], "desc": "Big Buddha and Plai Laem temples with a Chaweng Beach photo stop.", "note": "About 1½h walking with temple steps; wheelchair guests must board and sit in the coach. Temple dress restrictions apply and footwear is removed."},
+        {"code": "KOS-004", "name": "Thai Cooking Class", "price": 309, "duration": "approx. 6.5 hrs", "times": ["10:00 AM–4:00 PM"], "desc": "A local market, a 90-minute cooking class and lunch at Nora Beach Resort & Spa, then the Big Buddha Temple.", "note": "About 25 steps at the resort and 80 at the temple; not available to wheelchair guests."},
+        {"code": "KOS-005", "name": "Snorkel by Speed Boat", "price": 309, "duration": "approx. 5.5 hrs", "times": ["9:30 AM–2:30 PM"], "desc": "Snorkel at Koh Maa, cruise around Koh Pha-Ngan and a Thai lunch. Equipment provided.", "note": "Good swimming ability required; boarding from the water uses a ladder and high step. Not available to wheelchair guests or those with mobility concerns."},
+        {"code": "KOS-006", "name": "Ancient Temples", "price": 149, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:30 PM"], "desc": "The Khunaram, Big Buddha and Plai Laem temples.", "note": "About 1½h walking with steps; wheelchair guests must board and sit in the coach. Temple dress restrictions and footwear removal apply."},
+        {"code": "KOS-006OE", "name": "Oceania Exclusive: Ancient Temples", "price": 269, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–2:00 PM"], "desc": "The three-temple tour (Khunaram, Big Buddha, Plai Laem) in an Oceania Exclusive small group."},
+        {"code": "KOS-009", "name": "Bo Phut Beach at Leisure", "price": 209, "duration": "approx. 5.5 hrs", "times": ["10:00 AM–3:30 PM"], "desc": "Free time at a waterfront resort for beach and pool, with a Thai-inspired lunch buffet. Includes a welcome drink and lunch with two beverages.", "note": "Numerous resort steps; not available to wheelchair guests. More than one resort may be used — tell Destination Services if traveling together to be placed at the same location."},
+        {"code": "KOS-010", "name": "4x4 Samui Mountain View", "price": 159, "duration": "approx. 3.5 hrs", "times": ["9:30 AM–12:48 PM"], "desc": "Na Muang Waterfall 1, the Secret Buddha Garden atop Pom Mountain, a coconut plantation, and the Grandfather and Grandmother Rocks."},
+        {"code": "KOS-GG2", "name": "Go Green: Treating Elephants Ethically", "price": 269, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM", "11:00 AM–3:00 PM"], "desc": "Observe rescued elephants, learn about their behavior and diet, and prepare a meal for them.", "note": "About 2h moderate walking and standing on uneven, muddy terrain; not available to wheelchair guests or those with mobility concerns."}
+      ],
+      "private_vehicles": [
+        {"code": "KOS-V04", "name": "Half Day Private Van", "price": 699, "capacity": 8, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–1:30 PM"], "note": "Half-day private tours must depart 8–9 AM or after 1 PM; discuss the listed time onboard."},
+        {"code": "KOS-V08", "name": "Full Day Private Van", "price": 899, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
