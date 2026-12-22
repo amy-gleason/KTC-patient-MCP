@@ -201,6 +201,21 @@
         {"code": "KOS-V08", "name": "Full Day Private Van", "price": 899, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "SIN": {
+      "port": "Singapore",
+      "date": "2027-04-04",
+      "overnight": true,
+      "dates": ["2027-04-04", "2027-04-05", "2027-04-06"],
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "partial": true,
+      "note": "PARTIAL LIST — Amy's paste was cut off at SIN-011; more tours (and any private vehicles) still to be added. Singapore is a 3-day call (Apr 4–6); times below are from the checked list.",
+      "excursions": [
+        {"code": "SIN-006", "name": "Panoramic Singapore", "price": 149, "duration": "approx. 3.5 hrs", "times": ["10:00 AM–1:00 PM", "2:00 PM–5:00 PM", "2:15 PM–5:15 PM", "2:45 PM–5:45 PM"], "desc": "Minimal-walking coach tour of the business and colonial districts, Merlion Park, Little India, the Arab Quarter, a coffee stop outside Chinatown and Orchard Road.", "note": "Collapsible-wheelchair users must board independently; bring a companion if needed."},
+        {"code": "SIN-006OE", "name": "Oceania Exclusive: Panoramic Singapore", "price": 269, "duration": "approx. 3.5 hrs", "times": ["10:00 AM–1:00 PM", "2:15 PM–5:15 PM", "2:45 PM–5:45 PM"], "desc": "The same panoramic coach tour in a small group (minimum 10, maximum 16)."},
+        {"code": "SIN-010", "name": "Singapore by River Boat & Flyer", "price": 199, "duration": "approx. 3.5 hrs", "times": ["10:15 AM–1:45 PM", "10:45 AM–2:15 PM", "11:15 AM–2:45 PM"], "desc": "Gardens by the Bay (Flower Dome and Cloud Forest), the Singapore Flyer and a bumboat river cruise.", "note": "Boarding may require crossing between boats and lacks an even walkway; not recommended for mobility concerns or fear of heights."}
+      ]
     }
   }
 }
