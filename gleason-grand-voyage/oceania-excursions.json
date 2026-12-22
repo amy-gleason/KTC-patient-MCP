@@ -387,6 +387,57 @@
         {"code": "MNL-V08", "name": "Full Day Private Van", "price": 999, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (sometimes combined into one person). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "KHH": {
+      "port": "Kaohsiung, Taiwan",
+      "date": "2027-04-14",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3. Highlights include the Fo Guang Shan Buddhist monastery, the Lotus Pond temples and pavilions, and the Ten Drum arts group at a converted sugar mill; a couple of tours run out to historic Tainan or Meinong. Many involve numerous steps.",
+      "excursions": [
+        {"code": "KHH-001", "name": "Sacred Fokuangshan", "price": 139, "duration": "approx. 6.5 hrs", "times": ["8:15 AM–2:15 PM"], "desc": "Taiwan's largest Buddhist monastery — giant Buddha statues, shrines, lanterns and the museum — with a vegetarian lunch. Meal included.", "note": "~2½h moderate walking with numerous steps; not suitable for wheelchair guests or those with mobility concerns."},
+        {"code": "KHH-002", "name": "Highlights of Kaohsiung", "price": 159, "duration": "approx. 7.5 hrs", "times": ["7:45 AM–3:15 PM"], "desc": "Fo Guang Shan and its museum, the Confucian temple at Lotus Pond and the Chiming Tang temple. Meal included.", "note": "~3½h moderate-to-strenuous walking with numerous steps; not available to wheelchair guests. The Confucius Temple is closed Mondays, with the Yuandi Temple substituted."},
+        {"code": "KHH-003", "name": "A Glimpse of Kaohsiung", "price": 119, "duration": "approx. 4.5 hrs", "times": ["8:45 AM–12:45 PM"], "desc": "The Spring and Autumn Pavilions, Confucian and multi-god temples, and free time on Chijin Old Street near the Tian Ho temple.", "note": "~1½h moderate walking with numerous steps; wheelchair guests need a collapsible chair, must board/deboard the coach themselves and bring a companion, and may miss some temple sights. The shortest option."},
+        {"code": "KHH-004", "name": "Historic Tainan", "price": 169, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"], "desc": "The Chihkan Tower / Fort Provintia museum, the Anping old Dutch fort site, the Tainan Confucius Temple and a merchant trading post. Meal included.", "note": "~3h walking with steps; not recommended for wheelchair guests. A long full day out to Tainan."},
+        {"code": "KHH-005", "name": "Meinong & Aboriginal Culture Village", "price": 119, "duration": "approx. 5.5 hrs", "times": ["8:30 AM–2:00 PM"], "desc": "A Meinong oil-paper umbrella workshop and the Taiwan Indigenous Culture Park — languages, rattan weaving and stilt residences.", "note": "~2h walking; not available to wheelchair guests. The cultural/crafts option."},
+        {"code": "KHH-006", "name": "Amazing Kaohsiung & Ten Drum", "price": 139, "duration": "approx. 6.5 hrs", "times": ["9:00 AM–3:00 PM"], "desc": "A Ten Drum performance at a converted sugar mill, plus the Lotus Pond pavilions, pagodas and Confucius temple.", "note": "Not recommended for wheelchair guests due to steps. The arts/performance pick."}
+      ],
+      "private_vehicles": [
+        {"code": "KHH-C04", "name": "Half Day Private Car", "price": 499, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Listed 7:30 AM, but generic fine print says half-day departures must be 8–9 AM or after 1 PM; confirm with the Destination Manager onboard."},
+        {"code": "KHH-C08", "name": "Full Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "KHH-V04", "name": "Half Day Private Van", "price": 699, "capacity": 5, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Half-day departure fine print: 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "KHH-V08", "name": "Full Day Private Van", "price": 899, "capacity": 5, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "KHH-M04", "name": "Half Day Private Minibus", "price": 999, "capacity": 10, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Half-day departure fine print: 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "KHH-M04A", "name": "Half Day Private Minibus (larger)", "price": 1399, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["7:30 AM–11:30 AM"], "note": "Half-day departure fine print: 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "KHH-M08", "name": "Full Day Private Minibus", "price": 1299, "capacity": 10, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]},
+        {"code": "KHH-M08A", "name": "Full Day Private Minibus (larger)", "price": 1699, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["7:30 AM–3:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "HKG": {
+      "port": "Hong Kong, China",
+      "date": "2027-04-15",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3, final port (arrives Apr 15, disembark Apr 16). Oceania listed only evening/night tours for Apr 15 — an open-top night bus, a dusk Palace Museum + harbour-view tour, and a panoramic night drive. April 16 is disembarkation and its date was disabled in Oceania's selector, so no Apr 16 offerings were verified. Tour durations may vary by which pier the ship uses.",
+      "excursions": [
+        {"code": "HKG-007", "name": "Open Top Bus & Temple Street by Night", "price": 149, "duration": "approx. 2.5 hrs", "times": ["7:00 PM–9:00 PM"], "desc": "An open-air double-decker through Tsim Sha Tsui past the Peninsula Hotel, the Space Museum and Nathan Road, then free time at the Temple Street Night Market.", "note": "Walking at your discretion; expect crowds. Bring local currency for purchases. Duration may vary ~1h depending on the docking pier."},
+        {"code": "HKG-011", "name": "Hong Kong at Dusk & Palace Museum", "price": 279, "duration": "approx. 3.5 hrs", "times": ["4:30 PM–8:00 PM"], "desc": "Palace Museum artifacts from the Ming and Qing dynasties, then a drink and canapés on the Kerry Hotel terrace overlooking Victoria Harbour.", "note": "The 3:00–6:30 PM departure was CLOSED; 4:30–8:00 PM was available. Collapsible-wheelchair guests must get on/off the coach and bring a companion. Duration may vary ~½h by pier; harbour views are weather-dependent."},
+        {"code": "HKG-022", "name": "Hong Kong Panoramic Night Tour", "price": 89, "duration": "approx. 1.5 hrs", "times": [], "status": "closed", "desc": "An illuminated Kowloon double-decker (upper open-air or air-conditioned lower deck) with minimal discretionary walking at photo stops.", "note": "The only listed time (7:00–8:30 PM) showed CLOSED. Ramped platform and advance notice for wheelchair. No onboard restroom; multilingual audio; visibility and order subject to conditions. Cheapest option if it reopens."}
+      ],
+      "private_vehicles": [
+        {"code": "HKG-C04", "name": "Half Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["4:00 PM–8:00 PM"], "note": "Discuss exact departure and itinerary with the Destination Manager onboard."},
+        {"code": "HKG-C08", "name": "Full Day Private Car", "price": 1199, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["4:00 PM–12:00 AM"]},
+        {"code": "HKG-V04", "name": "Half Day Private Van", "price": 999, "capacity": 4, "duration": "approx. 4.5 hrs", "times": ["4:00 PM–8:00 PM"]},
+        {"code": "HKG-V08", "name": "Full Day Private Van", "price": 1669, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["4:00 PM–12:00 AM"]},
+        {"code": "HKG-M04", "name": "Half Day Private Minibus", "price": 1299, "capacity": 10, "duration": "approx. 4.5 hrs", "times": ["4:00 PM–8:00 PM"]},
+        {"code": "HKG-M04A", "name": "Half Day Private Minibus (larger)", "price": 1599, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["4:00 PM–8:00 PM"]},
+        {"code": "HKG-M08", "name": "Full Day Private Minibus", "price": 1999, "capacity": 10, "duration": "approx. 8.5 hrs", "times": ["4:00 PM–12:00 AM"]},
+        {"code": "HKG-M08A", "name": "Full Day Private Minibus (larger)", "price": 2299, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["4:00 PM–12:00 AM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (sometimes combined into one person). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
