@@ -117,6 +117,30 @@
         {"code": "CRH-M08", "name": "Full Day Private Minibus", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["10:00 AM–6:00 PM"]}
       ],
       "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
+    },
+    "SIH": {
+      "port": "Sihanoukville, Cambodia",
+      "date": "2027-03-30",
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "excursions": [
+        {"code": "SIH-002", "name": "Sihanoukville in Depth", "price": 189, "duration": "approx. 6.5 hrs", "times": ["10:00 AM–4:00 PM"], "desc": "Rural village life, a temple with its monks and nuns, and a private beachfront resort with buffet lunch."},
+        {"code": "SIH-003", "name": "Highlights of Sihanoukville", "price": 119, "duration": "approx. 4.5 hrs", "times": ["8:45 AM–12:45 PM"], "desc": "Two ornate Buddhist temples, a photo stop at the golden lions statue roundabout, and a private beachfront resort."},
+        {"code": "SIH-004", "name": "Amazing Ream National Park by Boat", "price": 169, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"], "desc": "Park biodiversity, monkeys and birds, a mangrove-lined river cruise looking for flying fish and dolphins, village life and a nearby beach."},
+        {"code": "SIH-005", "name": "Kayaking Ream Park Mangrove River", "price": 149, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"], "desc": "Kayak the Prey Chak River in Ream Park and look for monkeys and birds, including milky storks."},
+        {"code": "SIH-007", "name": "Sihanoukville by Local Tuk Tuk", "price": 59, "duration": "approx. 1.5 hrs", "times": ["9:30 AM–11:00 AM", "11:30 AM–1:00 PM"], "desc": "A street-level rickshaw for two through the beaches and city core, including the golden lions statue."}
+      ],
+      "private_vehicles": [
+        {"code": "SIH-C04", "name": "Half Day Private Car", "price": 499, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"], "note": "Half-day private tours depart 8–9 AM or after 1 PM; exact timing discussed onboard."},
+        {"code": "SIH-C08", "name": "Full Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"]},
+        {"code": "SIH-V04", "name": "Half Day Private Van", "price": 799, "capacity": 6, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"]},
+        {"code": "SIH-V08", "name": "Full Day Private Van", "price": 999, "capacity": 6, "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"]},
+        {"code": "SIH-M04", "name": "Half Day Private Minibus", "price": 1299, "capacity": 12, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"]},
+        {"code": "SIH-M04A", "name": "Half Day Private Minibus (larger)", "price": 1399, "capacity": 15, "duration": "approx. 4.5 hrs", "times": ["8:30 AM–12:30 PM"]},
+        {"code": "SIH-M08", "name": "Full Day Private Minibus", "price": 1599, "capacity": 12, "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"]},
+        {"code": "SIH-M08A", "name": "Full Day Private Minibus (larger)", "price": 1799, "capacity": 15, "duration": "approx. 8.5 hrs", "times": ["8:30 AM–4:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide. Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
