@@ -349,6 +349,20 @@
         {"code": "PO1-V08A", "name": "Full Day Private Van (larger)", "price": 1099, "capacity": 8, "duration": "approx. 8.5 hrs", "times": ["11:30 AM–7:30 PM"]}
       ],
       "private_vehicle_note": "Customized itinerary with driver and English-speaking guide (may be one person in certain ports). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded. Limited availability."
+    },
+    "BRC": {
+      "port": "Boracay Island, Philippines",
+      "date": "2027-04-11",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3. Boracay is a beach day — all four offerings are beach/resort or a cultural museum; no city tours and no private vehicles were listed. Tendered/boat access; several involve sandy, uneven terrain. Bring swimwear, towel and sun protection.",
+      "excursions": [
+        {"code": "BRC-001", "name": "Beach Escape", "price": 69, "duration": "approx. 4.5 hrs", "times": ["11:00 AM–3:00 PM", "12:00 PM–4:00 PM", "1:00 PM–5:00 PM"], "desc": "Free time at Puka Beach to swim, beachcomb or relax, plus shopping at D'Mall.", "note": "Walking at your discretion on sandy, natural, uneven surfaces; not available to wheelchair guests. Water activities at own risk. Cheapest option. Bring swimwear, towel, change of clothes and sunscreen."},
+        {"code": "BRC-002", "name": "Beach Day at Movenpick", "price": 199, "duration": "approx. 5 hrs", "times": ["11:30 AM–4:15 PM"], "desc": "The private beach at Movenpick Resort & Spa on Punta Bunga Cove — beach and pool time, traditional Philippine snacks and a beverage; snorkeling equipment included. Oceania Select.", "note": "Walking mainly at your discretion over sandy, level terrain; not available to wheelchair guests. Wear swimsuit under a cover-up; bring towel, sunscreen and a change of clothes."},
+        {"code": "BRC-003", "name": "Beach Day at Belmont", "price": 149, "duration": "approx. 4.5 hrs", "times": ["12:00 PM–4:30 PM"], "desc": "A van or e-jeepney from Cagban Port to the Belmont Hotel in Newcoast, with ~3h free time at the beach/pool and a high tea with coffee or tea. Limited sunbeds, first-come first-served.", "note": "Mostly self-guided, relatively level with some sandy/uneven surfaces and fewer than 20 steps. Not wheelchair accessible (no lifts/ramps where stairs exist)."},
+        {"code": "BRC-004", "name": "Motag Living Museum", "price": 119, "duration": "approx. 3.5 hrs", "times": ["11:30 AM–2:30 PM", "1:00 PM–4:00 PM"], "desc": "A short boat transfer from Boracay and a scenic drive to an interactive open-air museum in Malay: rural Filipino heritage, farming and rice-processing demonstrations (with possible participation), traditional games, coconut-leaf toy making, tree houses and coconut-shell stilts.", "note": "Considerable walking/activity on uneven soil with a few steps; good physical condition recommended; unsuitable for wheelchairs. Boat boarding via steps. Order may vary; weather may modify or cancel the tour. The one non-beach option."}
+      ]
     }
   }
 }
