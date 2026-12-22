@@ -363,6 +363,30 @@
         {"code": "BRC-003", "name": "Beach Day at Belmont", "price": 149, "duration": "approx. 4.5 hrs", "times": ["12:00 PM–4:30 PM"], "desc": "A van or e-jeepney from Cagban Port to the Belmont Hotel in Newcoast, with ~3h free time at the beach/pool and a high tea with coffee or tea. Limited sunbeds, first-come first-served.", "note": "Mostly self-guided, relatively level with some sandy/uneven surfaces and fewer than 20 steps. Not wheelchair accessible (no lifts/ramps where stairs exist)."},
         {"code": "BRC-004", "name": "Motag Living Museum", "price": 119, "duration": "approx. 3.5 hrs", "times": ["11:30 AM–2:30 PM", "1:00 PM–4:00 PM"], "desc": "A short boat transfer from Boracay and a scenic drive to an interactive open-air museum in Malay: rural Filipino heritage, farming and rice-processing demonstrations (with possible participation), traditional games, coconut-leaf toy making, tree houses and coconut-shell stilts.", "note": "Considerable walking/activity on uneven soil with a few steps; good physical condition recommended; unsuitable for wheelchairs. Boat boarding via steps. Order may vary; weather may modify or cancel the tour. The one non-beach option."}
       ]
+    },
+    "MNL": {
+      "port": "Manila, Philippines",
+      "date": "2027-04-12",
+      "leg": 3,
+      "checked": "2026-12-22",
+      "available_for": ["Amy", "Michael"],
+      "note": "Leg 3. Most tours center on historic Intramuros / Fort Santiago and José Rizal sites; two are long full-day trips (Old & New Manila; Tagaytay Ridge). Manila traffic is heavy and can extend any tour's duration.",
+      "excursions": [
+        {"code": "MNL-003", "name": "Charms of Old Manila", "price": 119, "duration": "approx. 4 hrs", "times": ["10:30 AM–2:15 PM"], "desc": "Intramuros, Fort Santiago and José Rizal's footsteps, Casa Manila, the San Agustin church, a Rizal Park photo stop and the Manila Hotel.", "note": "~2h moderate walking/standing plus free-time walking; not suitable for wheelchairs."},
+        {"code": "MNL-008", "name": "Old & New Manila", "price": 169, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"], "desc": "The La Loma roast-pig market, the Chinese Cemetery, the Manila American Cemetery, Casa Manila and Rizal Park. Meal included.", "note": "~4h moderate walking/standing plus discretionary walking; not suitable for wheelchairs. A long full day."},
+        {"code": "MNL-009", "name": "Tagaytay Ridge", "price": 169, "duration": "approx. 8.5 hrs", "times": ["9:45 AM–5:45 PM"], "desc": "The Las Piñas bamboo-organ church and lunch at the Taal Vista Hotel overlooking Crater Lake and Taal Volcano, plus Rizal Park, San Agustin and Intramuros. Meal included.", "note": "~1½h moderate walking/standing and ~5½h coach travel; not suitable for wheelchairs. Scenic but a lot of driving."},
+        {"code": "MNL-010", "name": "Heritage & Heroism", "price": 149, "duration": "approx. 2.5 hrs", "times": ["10:15 AM–12:45 PM"], "desc": "A guided Intramuros walk: Fort Santiago and Rizal's cell, the Cuartel de Santa Lucia and Plaza San Luis.", "note": "~2h on cobblestones/uneven ground; not available to wheelchairs. The short history-focused option."},
+        {"code": "MNL-011", "name": "Intramuros by Bamboo Bike", "price": 259, "duration": "approx. 2.5 hrs", "times": ["10:00 AM–12:15 PM"], "desc": "A bamboo bike through Intramuros — Plaza San Luis, Manila Cathedral, occupation landmarks and Fort Santiago — plus a Bayleaf Sky Deck view. Oceania Select.", "note": "Moderate walking and biking on mostly level terrain with cobbles/gravel and a few steps; not available to wheelchairs. Church entry may be omitted during religious celebrations; traffic can affect duration."},
+        {"code": "MNL-012", "name": "Leisurely Manila", "price": 149, "duration": "approx. 4.5 hrs", "times": ["10:00 AM–2:00 PM", "12:00 PM–4:00 PM"], "desc": "A panoramic drive with photo stops and afternoon tea at the Manila Hotel, passing the American Cemetery, Rizal Park, the Cultural Center and the Coconut Palace.", "note": "Primarily panoramic with discretionary walking; not available to wheelchairs. Lowest-effort option. Traffic may extend duration."},
+        {"code": "MNL-013", "name": "A Walk Through Manila", "price": 129, "duration": "approx. 3.5 hrs", "times": ["10:15 AM–1:45 PM"], "desc": "Quiapo and the Black Nazarene basilica, the Santa Cruz church, Escolta Street and Binondo Chinatown and church.", "note": "Moderate walking on uneven or flat surfaces with extended standing; not available to wheelchairs. Sturdy shoes; allow for traffic. Order can vary."}
+      ],
+      "private_vehicles": [
+        {"code": "MNL-C04", "name": "Half Day Private Car", "price": 499, "capacity": 2, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–1:30 PM"], "note": "Listed 9:30 AM, but generic fine print says half-day departures must be 8–9 AM or after 1 PM; confirm with the Destination Manager onboard."},
+        {"code": "MNL-C08", "name": "Full Day Private Car", "price": 699, "capacity": 2, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]},
+        {"code": "MNL-V04", "name": "Half Day Private Van", "price": 799, "capacity": 4, "duration": "approx. 4.5 hrs", "times": ["9:30 AM–1:30 PM"], "note": "Listed 9:30 AM, but half-day fine print says depart 8–9 AM or after 1 PM; confirm onboard."},
+        {"code": "MNL-V08", "name": "Full Day Private Van", "price": 999, "capacity": 4, "duration": "approx. 8.5 hrs", "times": ["9:30 AM–5:30 PM"]}
+      ],
+      "private_vehicle_note": "Custom itinerary with driver and English-speaking guide (sometimes combined into one person). Prices are per vehicle, not per person; only one person needs to order. Entrance fees excluded."
     }
   }
 }
