@@ -220,10 +220,20 @@
 .picktag.mine{background:var(--accent,#2b6cb0);color:#fff}
 .pcul{margin:6px 0 2px;padding-left:18px}
 .pcul li{font-size:13px;margin:4px 0}
-/* Responsive width: phone-width column by default, wider on larger screens */
-@media(min-width:1024px){.hin,.tabs,main{max-width:960px}}
-@media(min-width:1440px){.hin,.tabs,main{max-width:1180px}}
-@media(min-width:1920px){.hin,.tabs,main{max-width:1320px}}
+/* Leg header: route + cruise-segment name */
+.legttl{font-weight:800}
+.legsub{color:var(--muted);font-weight:600;font-size:12px;margin-left:8px}
+/* Responsive layout: phone-width single column by default; on wider screens the
+   dense day lists (Plan/Voyage) flow into multiple columns to fill the width,
+   while the simpler tabs stay a comfortable centered width. */
+@media(min-width:900px){
+  .hin,.tabs,main{max-width:min(95vw,1800px)}
+  #p-today,#p-info,#p-blog{max-width:1000px;margin-left:auto;margin-right:auto}
+  #p-plan,#p-voyage{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px 16px;align-items:start}
+  #p-plan>.sec-head,#p-plan>.rule,#p-plan>.callout,#p-plan>.card,#p-plan>.legband,#p-plan>.foot,
+  #p-voyage>.sec-head,#p-voyage>.rule,#p-voyage>.callout,#p-voyage>.card,#p-voyage>.legband,#p-voyage>.foot{grid-column:1/-1}
+  #p-plan>.day,#p-voyage>.day{margin:0}
+}
 </style>
 </head>
 <body>
@@ -283,12 +293,12 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 
 // ---------- Trip data ----------
 const TRIP={ship:"Oceania Riviera",title:"Gleason Grand Voyage",start:"2027-03-07",end:"2027-04-27",
-  flyOut:"2027-03-02",homeBy:"2027-05-07"};
+  flyOut:"2027-03-01",homeBy:"2027-05-07"};
 const LEGS=[
- {n:1,name:"East Australian Explorer",from:"2027-03-07",to:"2027-03-20"},
- {n:2,name:"Southeast Asia Tradewinds",from:"2027-03-21",to:"2027-04-05"},
- {n:3,name:"Palms & Pagodas",from:"2027-04-06",to:"2027-04-16"},
- {n:4,name:"Whispers of the Far East",from:"2027-04-17",to:"2027-04-27"}];
+ {n:1,name:"East Australian Explorer",route:"Sydney → Bali",from:"2027-03-07",to:"2027-03-20"},
+ {n:2,name:"Southeast Asia Tradewinds",route:"Bali → Singapore",from:"2027-03-21",to:"2027-04-05"},
+ {n:3,name:"Palms & Pagodas",route:"Singapore → Hong Kong",from:"2027-04-06",to:"2027-04-16"},
+ {n:4,name:"Whispers of the Far East",route:"Hong Kong → Tokyo",from:"2027-04-17",to:"2027-04-27"}];
 const D=(d,port,arr,dep,x)=>Object.assign({d,port,arr,dep,sea:!port},x||{});
 const ITIN=[
  D("2027-03-07","Sydney, Australia","6:00 AM",null,{embark:true,overnight:true}),
@@ -352,6 +362,7 @@ function todayISO(){const d=new Date();return new Date(d-d.getTimezoneOffset()*6
 function daysBetween(a,b){return Math.round((pd(b)-pd(a))/864e5);}
 function portShort(p){return p?p.split(",")[0]:"At Sea";}
 function legOf(iso){for(const l of LEGS)if(iso<=l.to)return l;return LEGS[LEGS.length-1];}
+function legbandHtml(lg){return `<div class="legband"><span class="num">${lg.n}</span><span class="legttl">Leg ${lg.n} · ${esc(lg.route||lg.name)}</span>${lg.route?`<span class="legsub">${esc(lg.name)}</span>`:""}</div>`;}
 
 // ---------- Planner store (local for now; shared accounts coming) ----------
 const PK="ggv.plan.v1";
@@ -429,7 +440,7 @@ function preCruiseHtml(){
   const cards=PRECRUISE.days.map(x=>`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
     <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||PRECRUISE.hotel)}</div></div></div>
     <ul class="pcul">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
-  return `<div class="legband"><span class="num">0</span>Sydney · pre-cruise</div>
+  return `<div class="legband"><span class="num">0</span><span class="legttl">Pre-cruise · Sydney</span></div>
     <div class="callout">${esc(PRECRUISE.intro)}</div>${cards}
     <div class="callout">${esc(PRECRUISE.endnote)}</div>`;
 }
@@ -447,7 +458,7 @@ function postCruiseHtml(){
   const cards=POSTCRUISE.days.map(x=>`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
     <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||POSTCRUISE.hotel)}</div></div></div>
     <ul class="pcul">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
-  return `<div class="legband"><span class="num">★</span>Tokyo · post-cruise</div>
+  return `<div class="legband"><span class="num">★</span><span class="legttl">Post-cruise · Tokyo</span></div>
     <div class="callout">${esc(POSTCRUISE.intro)}</div>${cards}`;
 }
 function pickFor(d){try{return (typeof PICKS!=="undefined"&&PICKS[d])||null}catch(e){return null}}
@@ -538,7 +549,7 @@ function renderToday(){
       <h3>Set sail from Sydney</h3>
       <p>Embarkation ${longD(TRIP.start)} · board from 6:00 AM, sail 5:00 PM the next evening.</p>
       <div class="milestones">
-        <div class="ms"><span class="d">${shortD(TRIP.flyOut)}</span><span class="t">Fly to Sydney (5 nights pre-cruise)</span></div>
+        <div class="ms"><span class="d">${shortD(TRIP.flyOut)}</span><span class="t">Fly to Sydney (4 nights pre-cruise)</span></div>
         <div class="ms"><span class="d">${shortD(TRIP.start)}</span><span class="t">Board Oceania Riviera 🚢</span></div>
         <div class="ms"><span class="d">Apr 27</span><span class="t">Arrive Tokyo (Yokohama)</span></div>
         <div class="ms"><span class="d">by May 7</span><span class="t">Home before Mother's Day 💐</span></div>
@@ -561,7 +572,7 @@ function renderToday(){
         <div><div class="lab">Ship</div><div class="val">Oceania Riviera</div></div>
         <div><div class="lab">Voyage</div><div class="val">Sydney → Tokyo<small>51 nights · 29 ports</small></div></div>
         <div><div class="lab">Travelers</div><div class="val">Amy &amp; Mike</div></div>
-        <div><div class="lab">Suite</div><div class="val">Penthouse 11063<small>Legs 1–3 · see Info</small></div></div>
+        <div><div class="lab">Suite</div><div class="val">Penthouse<small>Legs 1–3 · see Info</small></div></div>
       </div></div>
     <div class="card"><h3>Planning</h3>
       <p style="margin:0 0 4px;color:var(--muted);font-size:14px">You've set a plan for <b class="teal">${plannedCt}</b> of ${portCt} port days.</p>
@@ -582,18 +593,18 @@ function renderVoyage(){
         <div><div class="lab">Length</div><div class="val">51 nights · 4 legs</div></div>
         <div><div class="lab">Sea days</div><div class="val">${ITIN.filter(x=>x.sea).length}</div></div>
       </div></div>`;
-  html+=`<div class="legband"><span class="num">0</span>Sydney · pre-cruise</div>`;
+  html+=`<div class="legband"><span class="num">0</span><span class="legttl">Pre-cruise · Sydney</span></div>`;
   PRECRUISE.days.forEach(x=>{html+=travelDayCard(x,PRECRUISE.hotel);});
   let lastLeg=0;
   ITIN.forEach((x,i)=>{
     const lg=legOf(x.d);
-    if(lg.n!==lastLeg){lastLeg=lg.n;html+=`<div class="legband"><span class="num">${lg.n}</span>${esc(lg.name)}</div>`;}
+    if(lg.n!==lastLeg){lastLeg=lg.n;html+=legbandHtml(lg);}
     const today=x.d===t;
     html+=dayCard(x,i,today,false);
   });
-  html+=`<div class="legband"><span class="num">★</span>Tokyo · post-cruise</div>`;
+  html+=`<div class="legband"><span class="num">★</span><span class="legttl">Post-cruise · Tokyo</span></div>`;
   POSTCRUISE.days.forEach(x=>{html+=travelDayCard(x,POSTCRUISE.hotel);});
-  html+=`<div class="foot">Itinerary from your Oceania invoices (bookings 4266127 / 4266130 / 4266131 / 4266133). Times can change — confirm in the ship's daily program.</div>`;
+  html+=`<div class="foot">Itinerary from your Oceania invoices. Times can change — confirm in the ship's daily program.</div>`;
   el.innerHTML=html;
   wirePlanners(el);
 }
@@ -696,11 +707,11 @@ function renderPlan(){
     const items=pickDates.map(d=>{const p=PICKS[d];const port=(ITIN.find(z=>z.d===d)||{}).port;const where=port?portShort(port):"At Sea";
       return `<li><b>${esc(shortD(d))} · ${esc(where)}:</b> ${esc(p.name)} <span style="color:var(--muted)">(${esc(p.code)})</span>${p.price?` — $${p.price}/pp`:""}${p.backup?` <span style="color:var(--amber-tx)">· waitlist backup ${esc(p.backup.code)}</span>`:""}${p.note?` <span style="color:var(--muted)">· ${esc(p.note)}</span>`:""}</li>`;}).join("");
     html+=`<div class="card info"><h3>Booked so far · Leg 1 🎟️</h3><ul>${items}</ul>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">From your Oceania confirmation (booking 4266127) via Janet Noblett, status as of Dec 21, 2026. These are booked and paid with Oceania ($1,474/pp; $2,948 for two); the app doesn't book anything. AIR‑006 is a waitlist backup only — not booked or paid. Oceania shore excursions can generally be cancelled up to 72 hours before the tour for a refund. Picks for Legs 2–4 haven't been made yet.</p></div>`;
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">From your Oceania confirmation via Janet Noblett, status as of Dec 21, 2026. These are booked and paid with Oceania ($1,474/pp; $2,948 for two); the app doesn't book anything. AIR‑006 is a waitlist backup only — not booked or paid. Oceania shore excursions can generally be cancelled up to 72 hours before the tour for a refund. Picks for Legs 2–4 haven't been made yet.</p></div>`;
   }
   let lastLeg=0;
   ports.forEach(x=>{
-    const lg=legOf(x.d);if(lg.n!==lastLeg){lastLeg=lg.n;html+=`<div class="legband"><span class="num">${lg.n}</span>${esc(lg.name)}</div>`;}
+    const lg=legOf(x.d);if(lg.n!==lastLeg){lastLeg=lg.n;html+=legbandHtml(lg);}
     const head=x.sea?`<div class="dmain"><h3>At Sea</h3><div class="times">Day at sea</div></div>`:`<div class="dmain"><h3>${esc(portShort(x.port))}</h3><div class="times">${esc(timeLine(x))}</div></div>`;
     html+=`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
       ${head}</div>${x.sea?seaPlannerHtml(x):plannerHtml(x)}</div>`;
@@ -717,8 +728,8 @@ function renderInfo(){
     <div class="kv">
       <div><div class="lab">Ship</div><div class="val">Oceania Riviera</div></div>
       <div><div class="lab">Grand voyage</div><div class="val">4 legs<small>Sydney→Bali→Singapore→Hong Kong→Tokyo</small></div></div>
-      <div><div class="lab">Suite</div><div class="val">Penthouse 11063<small>Legs 1–3</small></div></div>
-      <div><div class="lab">Stateroom</div><div class="val">7125<small>Leg 4 — confirm w/ Janet</small></div></div>
+      <div><div class="lab">Suite</div><div class="val">Penthouse<small>Legs 1–3</small></div></div>
+      <div><div class="lab">Cabin</div><div class="val">Leg 4<small>Confirm w/ agent</small></div></div>
       <div><div class="lab">Pre-cruise hotel</div><div class="val">Four Seasons Hotel Sydney<small>The Rocks · Mar 3–6 (4 nights) · Chase Travel + Amex FHR</small></div></div>
       <div><div class="lab">Post-cruise hotel</div><div class="val">Hyatt Centric Ginza Tokyo<small>Ginza · Apr 27–30 (3 nights)</small></div></div>
       <div><div class="lab">Travel agent</div><div class="val">Janet Noblett<small>Dreamtravel4you</small></div></div>
