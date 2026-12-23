@@ -220,6 +220,10 @@
 .picktag.mine{background:var(--accent,#2b6cb0);color:#fff}
 .pcul{margin:6px 0 2px;padding-left:18px}
 .pcul li{font-size:13px;margin:4px 0}
+.backup{margin:8px 0;padding:8px 10px;border:1px dashed #b7791f;border-radius:10px;background:rgba(183,121,31,.08);font-size:13px}
+.btag{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.2px;color:#8a5a12;background:rgba(183,121,31,.18);border:1px solid rgba(183,121,31,.5);border-radius:999px;padding:2px 9px;margin-right:4px}
+.bprice{color:var(--muted);font-weight:700}
+.bnote{margin-top:4px;color:var(--muted)}
 .sharebar{margin-top:10px}
 .copylink{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--accent,#2b6cb0);color:var(--accent,#2b6cb0);background:#fff;border-radius:999px;padding:8px 14px}
 .copylink:active{transform:translateY(1px)}
@@ -474,6 +478,19 @@ function recBanner(d){
   if(!g||!g.rec)return "";
   return `<div class="recrec"><b>🧭 Research recommendation</b> ${esc(g.rec)}</div>`;
 }
+// Optional "book & hold" Oceania backups — refundable safety nets, NOT primary picks.
+const BACKUPS={
+ "2027-03-28":{code:"CRH-WT2",name:"Relax and Immerse in Mud",price:249,note:"Only if you want the mud-bath spa day — otherwise go independent for a city tour."},
+ "2027-03-30":{code:"SIH-004",name:"Amazing Ream National Park by Boat",price:169,note:"Easiest way onto the water without timing risk, if you want a water day."},
+ "2027-03-31":{code:"LCH-004",name:"Sanctuary of Truth",price:109,note:"Close-to-port backup instead of risking the 4-hr Bangkok commute on a port day."},
+ "2027-04-09":{code:"KOT-009",name:"Klias Mangrove Cruise",price:139,note:"Safe timing protection for the wildlife river cruise — independent versions can run into the evening."},
+ "2027-04-11":{code:"BRC-002",name:"Beach Day at Mövenpick",price:199,note:"Easy resort pool/lounger fallback if you decide to skip a private boat."},
+ "2027-04-24":{code:"KBE-005",name:"Highlights of Kyoto",price:259,note:"Refundable placeholder to hold while you lock in a private AC car to Kyoto — note it's a big coach."}
+};
+function backupBanner(d){
+  const g=BACKUPS[d]; if(!g)return "";
+  return `<div class="backup"><span class="btag">◻︎ Optional hold (if refundable)</span> <b>${esc(g.code)}</b> ${esc(g.name)} <span class="bprice">$${g.price}/pp</span><div class="bnote">${esc(g.note)} Book &amp; hold only if cancelable up to a useful cutoff — confirm the window with Janet.</div></div>`;
+}
 function tentativeBanner(d){
   const p=(typeof PLAN!=="undefined"&&PLAN[d]&&PLAN[d].pick)||null;if(!p)return "";
   const srcLab=p.src==="oceania"?"Oceania":"Independent";
@@ -632,6 +649,7 @@ function plannerHtml(x){
   return `<div class="plan" data-date="${x.d}">
     <div class="ttl">Our plan for ${esc(portShort(x.port))}<span class="saved">Saved ✓</span></div>
     ${recBanner(x.d)}
+    ${backupBanner(x.d)}
     <div class="pickslot">${pickSlotHtml(x.d)}</div>
     <div class="seg">${btns}</div>
     <input type="text" class="pnote" placeholder="Tour name, operator, or notes (optional)" value="${esc(cur.note||"")}" maxlength="120">
