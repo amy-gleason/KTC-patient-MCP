@@ -343,6 +343,7 @@ function loadPlan(){try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(
 function savePlan(p){try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
 let PLAN=loadPlan();
 const PLAN_OPTS=[["ship","🚢","Ship excursion"],["private","🚐","Private"],["own","🧭","On our own"]];
+const SEA_OPTS=[["spa","💆","Spa"],["class","👩‍🍳","Cooking class"],["dine","🍽️","Specialty dining"],["relax","🏊","Pool & relax"]];
 
 // ---------- Confirmed picks + real excursion options (data injected below) ----------
 const PICKS={"2027-03-09":{"code":"DOWNUNDR","name":"Down Under Abundance","kind":"onboard","time":"3:30 PM","dur":"1.5 hrs","price":129,"status":"confirmed"},"2027-03-11":{"code":"AIR-009","name":"Snorkeling the Inner Reef","kind":"ship","time":"7:45 AM","dur":"6.5 hrs","price":349,"status":"confirmed","backup":{"code":"AIR-006","name":"Whitehaven RIB Adventure","time":"9:00 AM","dur":"4.5 hrs"}},"2027-03-12":{"code":"CNS-008","name":"Great Barrier Reef Adventure","kind":"ship","time":"10:00 AM","dur":"8.0 hrs","price":399,"status":"confirmed"},"2027-03-13":{"code":"CTN-002","name":"Black Mountain & Lion's Den","kind":"ship","time":"1:30 PM","dur":"2.0 hrs","price":269,"status":"confirmed"},"2027-03-16":{"code":"DRW-004","name":"Jumping Crocodile Cruise","kind":"ship","time":"10:00 AM","dur":"4.0 hrs","price":169,"status":"confirmed","note":"Booked when open; now sold out to new bookings"},"2027-03-18":{"code":"KOM-001","name":"Komodo Dragons","kind":"ship","time":"11:45 AM","dur":"2.0 hrs","price":159,"status":"confirmed"}};
@@ -489,6 +490,19 @@ function plannerHtml(x){
     ${indieHtml(x.d)}
   </div>`;
 }
+function seaPlannerHtml(x){
+  const cur=PLAN[x.d]||{};
+  const pk=pickFor(x.d);
+  const eff=cur.choice||(pk&&pk.kind==="onboard"?"class":null);
+  const btns=SEA_OPTS.map(([k,e,lab])=>`<button type="button" data-choice="${k}" aria-pressed="${eff===k?"true":"false"}"><span class="e">${e}</span>${lab}</button>`).join("");
+  return `<div class="plan" data-date="${x.d}">
+    <div class="ttl">At sea<span class="saved">Saved ✓</span></div>
+    ${pickBanner(x.d)}
+    <div class="seg">${btns}</div>
+    <input type="text" class="pnote" placeholder="Spa, cooking class, dining, or notes (optional)" value="${esc(cur.note||"")}" maxlength="120">
+    <div class="optnote">Onboard ideas: Aquamar Spa · Bon Appétit Culinary Center classes · specialty dining (Polo Grill, Toscana, Red Ginger, Jacques) · pool &amp; relaxation · enrichment lectures. Reserved onboard or via your Oceania account.</div>
+  </div>`;
+}
 function wirePlanners(root){
   root.querySelectorAll(".plan").forEach(p=>{
     const date=p.getAttribute("data-date");
@@ -509,9 +523,9 @@ function syncPlanBadges(){/* refresh Today + Plan counts lazily */ if(ACTIVE==="
 // ---------- Render: Plan (summary of port days) ----------
 function renderPlan(){
   const el=$("#p-plan");
-  const ports=ITIN.filter(x=>!x.sea&&!x.disembark);
-  let html=`<div class="sec-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h2>Plan each port</h2></div><hr class="rule">
-    <div class="callout">Pick what you'll do at every stop — a <b>ship excursion</b>, your own <b>private tour</b>, or <b>on our own</b>. It saves as you tap. Open <b>All Oceania options</b> under any port to see every real tour. <b>Shared accounts are coming</b> so you and Mike see the same plan on every device.</div>`;
+  const ports=ITIN.filter(x=>!x.disembark);
+  let html=`<div class="sec-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h2>Plan day by day</h2></div><hr class="rule">
+    <div class="callout">Every port <b>and</b> sea day, in order. At a port pick a <b>ship excursion</b>, a <b>private tour</b>, or <b>on our own</b>; on a sea day plan the <b>spa</b>, a <b>cooking class</b>, dining or relaxing. It saves as you tap. Open <b>All Oceania options</b> under any port to see every real tour. <b>Shared accounts are coming</b> so you and Mike see the same plan on every device.</div>`;
   // Booked-so-far summary (Leg 1), from the Oceania confirmation
   const pickDates=Object.keys((typeof PICKS!=="undefined"&&PICKS)||{}).sort();
   if(pickDates.length){
@@ -523,8 +537,9 @@ function renderPlan(){
   let lastLeg=0;
   ports.forEach(x=>{
     const lg=legOf(x.d);if(lg.n!==lastLeg){lastLeg=lg.n;html+=`<div class="legband"><span class="num">${lg.n}</span>${esc(lg.name)}</div>`;}
+    const head=x.sea?`<div class="dmain"><h3>At Sea</h3><div class="times">Day at sea</div></div>`:`<div class="dmain"><h3>${esc(portShort(x.port))}</h3><div class="times">${esc(timeLine(x))}</div></div>`;
     html+=`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
-      <div class="dmain"><h3>${esc(portShort(x.port))}</h3><div class="times">${esc(timeLine(x))}</div></div></div>${plannerHtml(x)}</div>`;
+      ${head}</div>${x.sea?seaPlannerHtml(x):plannerHtml(x)}</div>`;
   });
   el.innerHTML=html;wirePlanners(el);
 }
