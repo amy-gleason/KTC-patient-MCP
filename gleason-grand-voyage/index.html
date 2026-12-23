@@ -206,8 +206,9 @@
   .lightbox .x{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
   .spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;vertical-align:-2px}
   @keyframes sp{to{transform:rotate(360deg)}}
-details.opts.indie>summary{color:var(--amber-tx,#b26a00)}
-details.opts.indie{border-color:color-mix(in srgb,var(--amber-tx,#b26a00) 35%,var(--line,#ddd))}
+.optgrp.indieh{color:var(--amber-tx,#b26a00)}
+.opt.indie{border-left:3px solid color-mix(in srgb,var(--amber-tx,#b26a00) 45%,var(--line,#ddd));padding-left:8px}
+.indhint{font-size:12px;color:var(--amber-tx,#b26a00);margin:4px 0 2px}
 </style>
 </head>
 <body>
@@ -342,7 +343,7 @@ const PK="ggv.plan.v1";
 function loadPlan(){try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(e){return{}}}
 function savePlan(p){try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
 let PLAN=loadPlan();
-const PLAN_OPTS=[["ship","🚢","Ship excursion"],["private","🚐","Private"],["own","🧭","On our own"]];
+const PLAN_OPTS=[["oceania","🚢","Oceania"],["independent","🧭","Independent"],["own","🏖️","On our own"]];
 const SEA_OPTS=[["spa","💆","Spa"],["class","👩‍🍳","Cooking class"],["dine","🍽️","Specialty dining"],["relax","🏊","Pool & relax"]];
 
 // ---------- Confirmed picks + real excursion options (data injected below) ----------
@@ -371,28 +372,33 @@ function optRow(o,isVeh,pickCode){
     (o.desc?`<div class="od">${esc(o.desc)}</div>`:"")+
     (o.note?`<div class="onote">${esc(o.note)}</div>`:"")+`</div>`;
 }
-function optsHtml(d){
-  const e=excFor(d);if(!e)return "";
-  const pk=pickFor(d),pc=pk?pk.code:null;
-  const ship=e.ship||[],priv=e.priv||[];
-  let rows=`<div class="optgrp">Oceania tours (${ship.length})</div>`+ship.map(o=>optRow(o,false,pc)).join("");
-  if(priv.length){rows+=`<div class="optgrp">Private vehicles (${priv.length})</div>`;if(e.pnote)rows+=`<div class="optnote">${esc(e.pnote)}</div>`;rows+=priv.map(o=>optRow(o,true,pc)).join("");}
-  rows+=`<div class="optgrp">Or on our own</div><div class="opt${pk&&pk.kind==="own"?" sel":""}"><div class="oh"><span class="on">🧭 On our own${pk&&pk.kind==="own"?'<span class="picktag">Picked</span>':''}</span></div><div class="od">Explore independently — no ship tour or private car.</div></div>`;
-  const avail=e.note?`<div class="optnote">${esc(e.note)}</div>`:"";
-  return `<details class="opts"><summary>All Oceania options (${ship.length+priv.length})</summary>${avail}${rows}</details>`;
+function indieRow(o){
+  const meta=[o.op,o.price,o.dur,o.rating].filter(Boolean).join(" · ");
+  return `<div class="opt indie"><div class="oh"><span class="on">${esc(o.name)}</span>${o.price?`<span class="op">${esc(o.price)}</span>`:""}</div>`+
+    (meta?`<div class="om">${esc(meta)}</div>`:"")+(o.note?`<div class="onote">${esc(o.note)}</div>`:"")+`</div>`;
 }
-
-function indieHtml(d){
-  const g=(typeof INDIE!=="undefined"&&INDIE[d])||null;if(!g)return "";
-  const n=(g.opts||[]).length;
-  const rows=(g.opts||[]).map(o=>{
-    const meta=[o.op,o.price,o.dur,o.rating].filter(Boolean).join(" · ");
-    return `<div class="opt"><div class="oh"><span class="on">${esc(o.name)}</span>${o.price?`<span class="op">${esc(o.price)}</span>`:""}</div>`+
-      (meta?`<div class="om">${esc(meta)}</div>`:"")+
-      (o.note?`<div class="onote">${esc(o.note)}</div>`:"")+`</div>`;
-  }).join("");
-  const rec=g.rec?`<div class="optnote"><b>Research take:</b> ${esc(g.rec)}</div>`:"";
-  return `<details class="opts indie"><summary>Independent alternatives (${n}) · research</summary>${rec}${rows}<div class="optnote">Non-Oceania options from the comparison research (Viator / GetYourGuide / Tripadvisor). Prices and ratings are snapshots — confirm the two-person price, an English-speaking guide, an AC vehicle, port pickup, and a return at least 2 hrs before all-aboard. The ship will not wait for independent tours.</div></details>`;
+function optsHtml(d){
+  const e=excFor(d);const g=(typeof INDIE!=="undefined"&&INDIE[d])||null;
+  if(!e&&!g)return "";
+  const pk=pickFor(d),pc=pk?pk.code:null;
+  const ship=(e&&e.ship)||[],priv=(e&&e.priv)||[];
+  let rows="";
+  if(e){
+    rows+=`<div class="optgrp">🚢 Oceania — tours (${ship.length})</div>`+ship.map(o=>optRow(o,false,pc)).join("");
+    if(priv.length){rows+=`<div class="optgrp">🚢 Oceania — private vehicles (${priv.length})</div>`;if(e.pnote)rows+=`<div class="optnote">${esc(e.pnote)}</div>`;rows+=priv.map(o=>optRow(o,true,pc)).join("");}
+  }
+  if(g){
+    rows+=`<div class="optgrp indieh">🧭 Independent — research (${(g.opts||[]).length})</div>`;
+    if(g.rec)rows+=`<div class="optnote"><b>Research take:</b> ${esc(g.rec)}</div>`;
+    rows+=(g.opts||[]).map(indieRow).join("");
+    rows+=`<div class="optnote">Non-Oceania (Viator / GetYourGuide / Tripadvisor). Prices and ratings are snapshots — confirm the two-person price, an English-speaking guide, an AC vehicle and port pickup, and a return at least 2 hrs before all-aboard. The ship will not wait for independent tours.</div>`;
+  }
+  rows+=`<div class="optgrp">🏖️ On our own</div><div class="opt${pk&&pk.kind==="own"?" sel":""}"><div class="oh"><span class="on">Explore on our own${pk&&pk.kind==="own"?'<span class="picktag">Picked</span>':''}</span></div><div class="od">No ship tour or private car — explore independently.</div></div>`;
+  const avail=e&&e.note?`<div class="optnote">${esc(e.note)}</div>`:"";
+  const nOc=ship.length+priv.length,nIn=g?(g.opts||[]).length:0;
+  const hint=g?`<div class="indhint">🧭 ${nIn} independent alternative${nIn===1?"":"s"} researched for this port — tap “See all options” below.</div>`:"";
+  const summ=g?`See all options — ${nOc} Oceania + ${nIn} independent`:`See all Oceania options (${nOc})`;
+  return `${hint}<details class="opts"><summary>${summ}</summary>${avail}${rows}</details>`;
 }
 // ---------- Render: Today ----------
 function renderToday(){
@@ -479,7 +485,8 @@ function plannerHtml(x){
   const cur=PLAN[x.d]||{};
   const pk=pickFor(x.d);
   // Effective choice: the traveler's own saved choice wins; otherwise reflect a confirmed pick.
-  const eff=cur.choice||(pk?(pk.kind==="onboard"?"ship":pk.kind):null);
+  let ec=cur.choice;if(ec==="ship")ec="oceania";else if(ec==="private")ec="independent";
+  const eff=ec||(pk?"oceania":null);
   const btns=PLAN_OPTS.map(([k,e,lab])=>`<button type="button" data-choice="${k}" aria-pressed="${eff===k?"true":"false"}"><span class="e">${e}</span>${lab}</button>`).join("");
   return `<div class="plan" data-date="${x.d}">
     <div class="ttl">Our plan for ${esc(portShort(x.port))}<span class="saved">Saved ✓</span></div>
@@ -487,7 +494,6 @@ function plannerHtml(x){
     <div class="seg">${btns}</div>
     <input type="text" class="pnote" placeholder="Tour name, operator, or notes (optional)" value="${esc(cur.note||"")}" maxlength="120">
     ${optsHtml(x.d)}
-    ${indieHtml(x.d)}
   </div>`;
 }
 function seaPlannerHtml(x){
@@ -508,8 +514,10 @@ function wirePlanners(root){
     const date=p.getAttribute("data-date");
     p.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
       const c=b.getAttribute("data-choice");
-      PLAN[date]=Object.assign({},PLAN[date],{choice:c});
-      p.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+      const prev=(PLAN[date]&&PLAN[date].choice)||null;
+      const now=(prev===c)?null:c;
+      PLAN[date]=Object.assign({},PLAN[date],{choice:now});
+      p.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",(now&&x===b)?"true":"false"));
       savePlan(PLAN);flashSaved(p);syncPlanBadges();
     }));
     const note=p.querySelector(".pnote");
