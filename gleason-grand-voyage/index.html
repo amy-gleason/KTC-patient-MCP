@@ -360,13 +360,13 @@ INDIE["2027-03-08"]={rec:"Sydney is walkable and you have days ashore pre-cruise
 ]};
 const PRECRUISE={
  hotel:"Four Seasons Hotel Sydney · The Rocks",
- intro:"4 nights pre-cruise (Mar 3–6) at the Four Seasons Hotel Sydney — in The Rocks, walkable to Circular Quay — before embarkation on Mar 7. An unhurried, flat-walking, AC-on-demand plan (suggested; nothing booked).",
+ intro:"4 nights pre-cruise (Mar 3–6) at the Four Seasons Hotel Sydney (The Rocks — walkable to Circular Quay) before embarkation on Mar 7, across two bookings: Mar 3–5 via Chase Travel/The Edit and Mar 5–7 via Amex Fine Hotels + Resorts. The daily plan below is suggested — nothing in it is booked yet.",
  days:[
   {d:"2027-03-01",t:"Fly to Sydney",sub:"Nashville → LAX → Sydney · Delta",items:["Delta 355 — Nashville (BNA) 3:06 PM → Los Angeles (LAX) 5:49 PM · Delta Comfort · Amy seat 13C.","Delta 41 — Los Angeles (LAX) 10:25 PM → Sydney (SYD) 8:30 AM Wed Mar 3 · Delta Premium Select · Amy seat 23A.","Crosses the international date line overnight (Mar 2 is skipped) — arrive Sydney the morning of Wed Mar 3.","Transfer from Sydney Airport to the Four Seasons in The Rocks (~25–40 min by car)."]},
-  {d:"2027-03-03",t:"Check in & recover",items:["Check in at the Four Seasons, freshen up, take a slow flat waterfront stroll around Circular Quay or The Rocks.","Early harbour-view dinner or drinks; turn in early to beat jet lag."]},
-  {d:"2027-03-04",t:"Harbour icons at your own pace",items:["Morning: Opera House behind-the-scenes tour booked direct (pick your time, skip the coach) — mind ~300 stairs, ask for the mobility route.","Afternoon: public ferry from Circular Quay (a cheap scenic harbour cruise) or stroll Barangaroo for AC cafes and shops.","Evening: dinner in Circular Quay, The Rocks or Barangaroo."]},
-  {d:"2027-03-05",t:"Coastal highlights by private car",items:["4-hr private coastal loop: Eastern Suburbs, Watsons Bay, Bondi — AC on demand, stop for a seaside lunch.","Rain/heat pivot: Darling Harbour or the city center for covered shopping, galleries, a long rest."]},
-  {d:"2027-03-06",t:"Bougie & relaxed, or Blue Mountains",items:["Easy luxe: Oceania SYD-1CT Chef-Led Native Food & Spirits ($349/pp, max 18) — flat ~550m, Indigenous storytelling, native lunch + distillery drinks.","Or: a private luxury SUV day tour to the Blue Mountains instead of SYD-003's 8.5-hr coach ($269)."]}
+  {d:"2027-03-03",t:"Check in & recover",sub:"Four Seasons Sydney · Chase Travel/The Edit",items:["Check in at the Four Seasons, freshen up, take a slow flat waterfront stroll around Circular Quay or The Rocks.","Early harbour-view dinner or drinks; turn in early to beat jet lag."]},
+  {d:"2027-03-04",t:"Harbour icons at your own pace",sub:"Four Seasons Sydney · Chase Travel/The Edit",items:["Morning: Opera House behind-the-scenes tour booked direct (pick your time, skip the coach) — mind ~300 stairs, ask for the mobility route.","Afternoon: public ferry from Circular Quay (a cheap scenic harbour cruise) or stroll Barangaroo for AC cafes and shops.","Evening: dinner in Circular Quay, The Rocks or Barangaroo."]},
+  {d:"2027-03-05",t:"Coastal highlights by private car",sub:"Four Seasons Sydney · booking switches to Amex FHR",items:["Your Four Seasons booking switches today (Chase Travel/The Edit → Amex Fine Hotels + Resorts) — same hotel; confirm there's no room change at the front desk.","4-hr private coastal loop: Eastern Suburbs, Watsons Bay, Bondi — AC on demand, stop for a seaside lunch.","Rain/heat pivot: Darling Harbour or the city center for covered shopping, galleries, a long rest."]},
+  {d:"2027-03-06",t:"Bougie & relaxed, or Blue Mountains",sub:"Four Seasons Sydney · Amex FHR",items:["Easy luxe: Oceania SYD-1CT Chef-Led Native Food & Spirits ($349/pp, max 18) — flat ~550m, Indigenous storytelling, native lunch + distillery drinks.","Or: a private luxury SUV day tour to the Blue Mountains instead of SYD-003's 8.5-hr coach ($269)."]}
  ],
  endnote:"Mar 7 embarkation and Mar 8 sailaway are the Sydney cards just below. On sailaway you've had 4 days ashore — no need to book a morning excursion (SYD-001/SYD-020). The independent pieces above (Opera House tour, private driver, SUV day tour) are self-arranged, not Oceania bookings — tell me when you book one and I'll mark it."
 };
@@ -379,15 +379,18 @@ function preCruiseHtml(){
     <div class="callout">${esc(PRECRUISE.endnote)}</div>`;
 }
 const POSTCRUISE={
- intro:"The voyage ends in Tokyo (Yokohama) with disembarkation on Apr 27. Any post-cruise nights in Tokyo and your flights home go here — tell me the details (nights, hotel, airline/flight numbers/times, Haneda HND or Narita NRT) and I'll add them as dated cards like the rest.",
+ hotel:"Hyatt Centric Ginza Tokyo · Ginza",
+ intro:"The voyage ends in Tokyo (Yokohama) with disembarkation on Apr 27. 3 nights post-cruise at the Hyatt Centric Ginza Tokyo (6-6-7 Ginza, Chuo-ku · +81 3-6837-1234), then fly home Fri Apr 30 on Delta via Minneapolis to Nashville.",
  days:[
-  {d:"2027-04-27",t:"Disembark · Tokyo (Yokohama)",sub:"Yokohama — end of the voyage",items:["Disembark the Riviera at Yokohama after the overnight in port.","Transfer to a Tokyo hotel (~45–90 min depending on area) if staying on, or straight to the airport if flying home today."]},
-  {d:"2027-04-27",t:"Fly home (or start a Tokyo stay)",sub:"Depart Tokyo · Haneda (HND) or Narita (NRT)",items:["Flight details to add: airline, flight numbers, times and which airport — tell me and I'll fill them in (I can pull them from your email if they're booked).","Staying in Tokyo post-cruise? Tell me how many nights and where and I'll insert dated cards before this one."]}
+  {d:"2027-04-27",t:"Disembark & check in · Tokyo",sub:"Yokohama → Hyatt Centric Ginza (check-in 3 PM)",items:["Disembark the Riviera at Yokohama after the overnight in port.","Transfer to the Hyatt Centric Ginza Tokyo in Ginza (~45–90 min); check-in from 3:00 PM.","Easy first evening: dinner and a stroll in Ginza."]},
+  {d:"2027-04-28",t:"Tokyo",items:["Full day in Tokyo — tell me what you'd like (Tsukiji/Toyosu, teamLab, Asakusa & Senso-ji, Meiji Shrine, a day trip) and I'll plan it."]},
+  {d:"2027-04-29",t:"Tokyo",items:["Another full day — more neighborhoods, Ginza shopping, or a day trip (Hakone, Nikko, Kamakura)."]},
+  {d:"2027-04-30",t:"Check out & fly home",sub:"Hyatt check-out by 12 PM · Haneda → MSP → Nashville",items:["Check out of the Hyatt Centric Ginza by 12:00 PM.","Delta 120 — Tokyo-Haneda (HND) 4:20 PM → Minneapolis–St. Paul (MSP) 1:50 PM · 11h 30m · Delta Premium Select.","Delta 2612 — Minneapolis–St. Paul (MSP) 3:20 PM → Nashville (BNA) 5:25 PM · Delta Comfort.","Same-day arrival home (you gain the date-line day back eastbound); seats to be selected."]}
  ]
 };
 function postCruiseHtml(){
   const cards=POSTCRUISE.days.map(x=>`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
-    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||"")}</div></div></div>
+    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||POSTCRUISE.hotel)}</div></div></div>
     <ul class="pcul">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
   return `<div class="legband"><span class="num">★</span>Tokyo · post-cruise</div>
     <div class="callout">${esc(POSTCRUISE.intro)}</div>${cards}`;
@@ -497,6 +500,8 @@ function renderVoyage(){
         <div><div class="lab">Length</div><div class="val">51 nights · 4 legs</div></div>
         <div><div class="lab">Sea days</div><div class="val">${ITIN.filter(x=>x.sea).length}</div></div>
       </div></div>`;
+  html+=`<div class="legband"><span class="num">0</span>Sydney · pre-cruise</div>`;
+  PRECRUISE.days.forEach(x=>{html+=travelDayCard(x,PRECRUISE.hotel);});
   let lastLeg=0;
   ITIN.forEach((x,i)=>{
     const lg=legOf(x.d);
@@ -504,6 +509,8 @@ function renderVoyage(){
     const today=x.d===t;
     html+=dayCard(x,i,today,false);
   });
+  html+=`<div class="legband"><span class="num">★</span>Tokyo · post-cruise</div>`;
+  POSTCRUISE.days.forEach(x=>{html+=travelDayCard(x,POSTCRUISE.hotel);});
   html+=`<div class="foot">Itinerary from your Oceania invoices (bookings 4266127 / 4266130 / 4266131 / 4266133). Times can change — confirm in the ship's daily program.</div>`;
   el.innerHTML=html;
   wirePlanners(el);
@@ -522,6 +529,11 @@ function dayCard(x,i,today,compact){
     <div class="row">${chip}<div class="dmain"><h3>${title}${tags}</h3>${sub}
       ${x.sea?"":`<div class="times" style="margin-top:2px;color:var(--muted)">Day ${i+1} · ${esc((x.port.split(", ")[1]||""))}</div>`}
     </div></div>${planner}</div>`;
+}
+function travelDayCard(x,fallback){
+  return `<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
+    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||fallback||"")}</div>
+    <ul class="pcul">${(x.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div></div></div>`;
 }
 function plannerHtml(x){
   const cur=PLAN[x.d]||{};
@@ -606,7 +618,8 @@ function renderInfo(){
       <div><div class="lab">Grand voyage</div><div class="val">4 legs<small>Sydney→Bali→Singapore→Hong Kong→Tokyo</small></div></div>
       <div><div class="lab">Suite</div><div class="val">Penthouse 11063<small>Legs 1–3</small></div></div>
       <div><div class="lab">Stateroom</div><div class="val">7125<small>Leg 4 — confirm w/ Janet</small></div></div>
-      <div><div class="lab">Pre-cruise hotel</div><div class="val">Four Seasons Hotel Sydney<small>The Rocks · Mar 3–6 (4 nights)</small></div></div>
+      <div><div class="lab">Pre-cruise hotel</div><div class="val">Four Seasons Hotel Sydney<small>The Rocks · Mar 3–6 (4 nights) · Chase Travel + Amex FHR</small></div></div>
+      <div><div class="lab">Post-cruise hotel</div><div class="val">Hyatt Centric Ginza Tokyo<small>Ginza · Apr 27–30 (3 nights)</small></div></div>
       <div><div class="lab">Travel agent</div><div class="val">Janet Noblett<small>Dreamtravel4you</small></div></div>
       <div><div class="lab">Oceania Club</div><div class="val">Amy &amp; Mike</div></div>
     </div></div>
@@ -615,8 +628,8 @@ function renderInfo(){
       <li><b>Dec 22, 2026</b> — Specialty dining reservations open</li>
       <li><b>7 days before sailing</b> — last day to book shore excursions, dining &amp; drink packages online</li>
       <li><b>Mar 1, 2027</b> — fly to Sydney (Delta 355/41 via LAX; arrive Wed Mar 3, 4 nights pre-cruise)</li>
-      <li><b>Apr 27, 2027</b> — disembark Tokyo (Yokohama); then Japan days / optional Hawaii</li>
-      <li><b>By Fri May 7, 2027</b> — home before Mother's Day (Sun May 9)</li>
+      <li><b>Apr 27, 2027</b> — disembark Tokyo (Yokohama); 3 nights at Hyatt Centric Ginza</li>
+      <li><b>Apr 30, 2027</b> — check out, fly home Delta HND→MSP→Nashville</li>
     </ul></div>
   <div class="card info"><h3>Visas &amp; entry</h3>
     <ul>
