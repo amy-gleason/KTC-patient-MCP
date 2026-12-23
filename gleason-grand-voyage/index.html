@@ -220,6 +220,9 @@
 .picktag.mine{background:var(--accent,#2b6cb0);color:#fff}
 .pcul{margin:6px 0 2px;padding-left:18px}
 .pcul li{font-size:13px;margin:4px 0}
+.sharebar{margin-top:10px}
+.copylink{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--accent,#2b6cb0);color:var(--accent,#2b6cb0);background:#fff;border-radius:999px;padding:8px 14px}
+.copylink:active{transform:translateY(1px)}
 /* Leg header: route + cruise-segment name */
 .legttl{font-weight:800}
 .legsub{color:var(--muted);font-weight:600;font-size:12px;margin-left:8px}
@@ -657,7 +660,7 @@ function wirePlanners(root){
       const now=(prev===c)?null:c;
       PLAN[date]=Object.assign({},PLAN[date],{choice:now});
       p.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",(now&&x===b)?"true":"false"));
-      savePlan(PLAN);flashSaved(p);syncPlanBadges();
+      savePlan(PLAN);pushEntry(date);flashSaved(p);syncPlanBadges();
     }));
     p.querySelectorAll(".optpick").forEach(b=>b.addEventListener("click",()=>{
       const key=b.getAttribute("data-pickkey");
@@ -675,10 +678,10 @@ function wirePlanners(root){
         }
       });
       const slot=p.querySelector(".pickslot");if(slot)slot.innerHTML=pickSlotHtml(date);
-      savePlan(PLAN);flashSaved(p);syncPlanBadges();
+      savePlan(PLAN);pushEntry(date);flashSaved(p);syncPlanBadges();
     }));
     const note=p.querySelector(".pnote");
-    note.addEventListener("input",()=>{PLAN[date]=Object.assign({},PLAN[date],{note:note.value});savePlan(PLAN);});
+    note.addEventListener("input",()=>{PLAN[date]=Object.assign({},PLAN[date],{note:note.value});savePlan(PLAN);pushEntry(date);});
     note.addEventListener("blur",()=>flashSaved(p));
   });
 }
@@ -690,7 +693,7 @@ function renderPlan(){
   const el=$("#p-plan");
   const ports=ITIN.filter(x=>!x.disembark);
   let html=`<div class="sec-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h2>Plan day by day</h2></div><hr class="rule">
-    <div class="callout">Every port <b>and</b> sea day, in order. At a port pick <b>Oceania</b>, <b>Independent</b>, or <b>On our own</b>; on a sea day plan the <b>spa</b>, a <b>cooking class</b>, dining or relaxing. It saves as you tap — tap again to clear. Open <b>See all options</b> under any port to browse every tour, Oceania and independent. <b>Shared accounts are coming</b> so you and Mike see the same plan on every device.</div>`;
+    <div class="callout">Every port <b>and</b> sea day, in order. At a port pick <b>Oceania</b>, <b>Independent</b>, or <b>On our own</b>; on a sea day plan the <b>spa</b>, a <b>cooking class</b>, dining or relaxing. It saves as you tap — tap again to clear. Open <b>See all options</b> under any port to browse every tour, Oceania and independent. <b>Your plan now syncs across devices</b> — tap below and send Mike the link, and you'll both see and edit the same plan.<div class="sharebar"><button type="button" class="copylink">🔗 Copy share link for Mike</button></div></div>`;
   html+=preCruiseHtml();
   // Booked-so-far summary (Leg 1), from the Oceania confirmation
   const pickDates=Object.keys((typeof PICKS!=="undefined"&&PICKS)||{}).sort();
@@ -811,6 +814,62 @@ $("#lx-close").addEventListener("click",()=>{$("#lightbox").classList.remove("op
 $("#lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")e.currentTarget.classList.remove("open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lightbox").classList.remove("open");closeSheet();}});
 
+// ---------- Cloud sync (Supabase REST; publishable key, RLS-protected, no login) ----------
+// The plan is keyed by an unguessable id carried in the page URL (#p=...). Anyone with
+// that link can view and edit the same plan; only trip selections are stored (no personal info).
+const SB_URL="https://qbsmqxfqwovhpdjikwgl.supabase.co";
+const SB_KEY="sb_publishable_UTyb4whAObWjorY_mOw34Q_z9K2a2MX";
+const SB_H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+let PLAN_ID=null, SYNC_ON=false, _pushQ={}, _pushT=null;
+function getPlanId(){
+  let id=(location.hash.match(/[#&]p=([A-Za-z0-9_-]{6,})/)||[])[1]||"";
+  if(!id){try{id=localStorage.getItem("ggv.planid")||"";}catch(e){}}
+  if(!id){id="gv"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);}
+  try{localStorage.setItem("ggv.planid",id);}catch(e){}
+  if(!/[#&]p=/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search+"#p="+id);}catch(e){location.hash="p="+id;}}
+  return id;
+}
+function shareUrl(){return location.origin+location.pathname+location.search+"#p="+(PLAN_ID||getPlanId());}
+async function syncPull(){
+  if(!SYNC_ON||!PLAN_ID)return false;
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/plan_entry?plan_id=eq."+encodeURIComponent(PLAN_ID)+"&select=d,entry",{headers:SB_H});
+    if(!r.ok)return false;
+    const rows=await r.json(); let changed=false;
+    rows.forEach(row=>{const re=row.entry||{};const le=PLAN[row.d]||{};if((re._ts||0)>(le._ts||0)){PLAN[row.d]=re;changed=true;}});
+    if(changed){savePlan(PLAN);try{RENDER[ACTIVE]&&RENDER[ACTIVE]();}catch(e){}}
+    return changed;
+  }catch(e){return false;}
+}
+function pushEntry(date){
+  if(!SYNC_ON)return;
+  PLAN[date]=PLAN[date]||{}; PLAN[date]._ts=Date.now();
+  _pushQ[date]=PLAN[date]; try{savePlan(PLAN);}catch(e){}
+  clearTimeout(_pushT); _pushT=setTimeout(flushPush,700);
+}
+async function flushPush(){
+  const dates=Object.keys(_pushQ); if(!dates.length)return;
+  const items=dates.map(d=>({plan_id:PLAN_ID,d,entry:_pushQ[d]})); _pushQ={};
+  try{await fetch(SB_URL+"/rest/v1/plan_entry",{method:"POST",headers:Object.assign({},SB_H,{Prefer:"resolution=merge-duplicates"}),body:JSON.stringify(items)});}catch(e){}
+}
+async function syncInit(){
+  PLAN_ID=getPlanId(); SYNC_ON=true;
+  await syncPull();
+  // Seed cloud with any local-only entries this device made before sync existed.
+  Object.keys(PLAN).forEach(d=>{const e=PLAN[d];if(e&&(e.choice||e.note||e.pick)&&!e._ts){e._ts=Date.now();_pushQ[d]=e;}});
+  try{savePlan(PLAN);}catch(e){}
+  if(Object.keys(_pushQ).length)flushPush();
+  setInterval(syncPull,20000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPull();});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".copylink"); if(!b)return;
+  const u=shareUrl();
+  const done=()=>{const t=b.textContent;b.textContent="✓ Link copied!";setTimeout(()=>b.textContent=t,1800);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(()=>{window.prompt("Copy this link to share with Mike:",u);});}
+  else{window.prompt("Copy this link to share with Mike:",u);}
+});
+
 // ---------- Tabs ----------
 let ACTIVE="today";
 const RENDER={today:renderToday,voyage:renderVoyage,plan:renderPlan,blog:renderBlog,info:renderInfo};
@@ -827,6 +886,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show
 let startTab="today";try{startTab=localStorage.getItem("ggv.tab")||"today"}catch(e){}
 if(!RENDER[startTab])startTab="today";
 show(startTab);
+syncInit();
 })();
 </script>
 </body>
