@@ -209,6 +209,10 @@
 .optgrp.indieh{color:var(--amber-tx,#b26a00)}
 .opt.indie{border-left:3px solid color-mix(in srgb,var(--amber-tx,#b26a00) 45%,var(--line,#ddd));padding-left:8px}
 .indhint{font-size:12px;color:var(--amber-tx,#b26a00);margin:4px 0 2px}
+.recrec{background:color-mix(in srgb,var(--amber-tx,#b26a00) 9%,transparent);border-left:3px solid var(--amber-tx,#b26a00);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+.recrec b{color:var(--amber-tx,#b26a00);display:block;margin-bottom:2px}
+.pick.tentative{opacity:.92}
+.pick.tentative .pk-ic{color:var(--amber-tx,#b26a00)}
 .pcul{margin:6px 0 2px;padding-left:18px}
 .pcul li{font-size:13px;margin:4px 0}
 </style>
@@ -439,12 +443,19 @@ function excFor(d){try{return (typeof EXC!=="undefined"&&EXC[d])||null}catch(e){
 const KIND_LAB={ship:"Ship excursion",private:"Private tour",own:"On our own",onboard:"Onboard experience"};
 function pickBanner(d){
   const p=pickFor(d);if(!p)return "";
-  const meta=[p.time,p.dur,(p.price?("$"+p.price+"/pp"):"")].filter(Boolean).join(" · ");
-  let s=`<div class="pick"><span class="pk-ic">✓</span><div><b>Picked · ${esc(KIND_LAB[p.kind]||"Selected")}:</b> ${esc(p.name)} <span style="opacity:.75">(${esc(p.code)})</span>`;
+  const booked=p.status==="confirmed";
+  const label=booked?"Booked &amp; paid":"Picked (not booked)";
+  const meta=[p.time,p.dur,(p.price?("$"+p.price+"/pp"+(booked?" · paid":"")):"")].filter(Boolean).join(" · ");
+  let s=`<div class="pick${booked?" booked":" tentative"}"><span class="pk-ic">${booked?"✓":"○"}</span><div><b>${label} · ${esc(KIND_LAB[p.kind]||"Selected")}:</b> ${esc(p.name)} <span style="opacity:.75">(${esc(p.code)})</span>`;
   if(meta)s+=`<div style="font-weight:600;margin-top:1px">${esc(meta)}</div>`;
-  if(p.backup)s+=`<span class="wl">Waitlisted backup: ${esc(p.backup.name)} (${esc(p.backup.code)})${p.backup.time?" · "+esc(p.backup.time):""}</span>`;
+  if(p.backup)s+=`<span class="wl">Waitlisted backup — not booked: ${esc(p.backup.name)} (${esc(p.backup.code)})${p.backup.time?" · "+esc(p.backup.time):""}</span>`;
   if(p.note)s+=`<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(p.note)}</div>`;
   s+=`</div></div>`;return s;
+}
+function recBanner(d){
+  const g=(typeof INDIE!=="undefined"&&INDIE[d])||null;
+  if(!g||!g.rec)return "";
+  return `<div class="recrec"><b>🧭 Research recommendation</b> ${esc(g.rec)}</div>`;
 }
 function optRow(o,isVeh,pickCode){
   const sel=pickCode&&o.code===pickCode;
@@ -473,7 +484,6 @@ function optsHtml(d){
   }
   if(g){
     rows+=`<div class="optgrp indieh">🧭 Independent — research (${(g.opts||[]).length})</div>`;
-    if(g.rec)rows+=`<div class="optnote"><b>Research take:</b> ${esc(g.rec)}</div>`;
     rows+=(g.opts||[]).map(indieRow).join("");
     rows+=`<div class="optnote">Non-Oceania (Viator / GetYourGuide / Tripadvisor). Prices and ratings are snapshots — confirm the two-person price, an English-speaking guide, an AC vehicle and port pickup, and a return at least 2 hrs before all-aboard. The ship will not wait for independent tours.</div>`;
   }
@@ -583,6 +593,7 @@ function plannerHtml(x){
   const btns=PLAN_OPTS.map(([k,e,lab])=>`<button type="button" data-choice="${k}" aria-pressed="${eff===k?"true":"false"}"><span class="e">${e}</span>${lab}</button>`).join("");
   return `<div class="plan" data-date="${x.d}">
     <div class="ttl">Our plan for ${esc(portShort(x.port))}<span class="saved">Saved ✓</span></div>
+    ${recBanner(x.d)}
     ${pickBanner(x.d)}
     <div class="seg">${btns}</div>
     <input type="text" class="pnote" placeholder="Tour name, operator, or notes (optional)" value="${esc(cur.note||"")}" maxlength="120">
