@@ -223,17 +223,8 @@
 /* Leg header: route + cruise-segment name */
 .legttl{font-weight:800}
 .legsub{color:var(--muted);font-weight:600;font-size:12px;margin-left:8px}
-/* Responsive layout: phone-width single column by default; on wider screens the
-   dense day lists (Plan/Voyage) flow into multiple columns to fill the width,
-   while the simpler tabs stay a comfortable centered width. */
-@media(min-width:900px){
-  .hin,.tabs,main{max-width:min(95vw,1800px)}
-  #p-today,#p-info,#p-blog{max-width:1000px;margin-left:auto;margin-right:auto}
-  #p-plan,#p-voyage{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px 16px;align-items:start}
-  #p-plan>.sec-head,#p-plan>.rule,#p-plan>.callout,#p-plan>.card,#p-plan>.legband,#p-plan>.foot,
-  #p-voyage>.sec-head,#p-voyage>.rule,#p-voyage>.callout,#p-voyage>.card,#p-voyage>.legband,#p-voyage>.foot{grid-column:1/-1}
-  #p-plan>.day,#p-voyage>.day{margin:0}
-}
+/* Single centered column; a touch wider than mobile for comfortable reading on desktop. */
+@media(min-width:1024px){.hin,.tabs,main{max-width:900px}}
 </style>
 </head>
 <body>
