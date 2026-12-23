@@ -362,6 +362,7 @@ const PRECRUISE={
  hotel:"Four Seasons Hotel Sydney · The Rocks",
  intro:"4 nights pre-cruise (Mar 3–6) at the Four Seasons Hotel Sydney — in The Rocks, walkable to Circular Quay — before embarkation on Mar 7. An unhurried, flat-walking, AC-on-demand plan (suggested; nothing booked).",
  days:[
+  {d:"2027-03-01",t:"Fly to Sydney",sub:"Nashville → LAX → Sydney · Delta",items:["Delta 355 — Nashville (BNA) 3:06 PM → Los Angeles (LAX) 5:49 PM · Delta Comfort · Amy seat 13C.","Delta 41 — Los Angeles (LAX) 10:25 PM → Sydney (SYD) 8:30 AM Wed Mar 3 · Delta Premium Select · Amy seat 23A.","Crosses the international date line overnight (Mar 2 is skipped) — arrive Sydney the morning of Wed Mar 3.","Transfer from Sydney Airport to the Four Seasons in The Rocks (~25–40 min by car)."]},
   {d:"2027-03-03",t:"Check in & recover",items:["Check in at the Four Seasons, freshen up, take a slow flat waterfront stroll around Circular Quay or The Rocks.","Early harbour-view dinner or drinks; turn in early to beat jet lag."]},
   {d:"2027-03-04",t:"Harbour icons at your own pace",items:["Morning: Opera House behind-the-scenes tour booked direct (pick your time, skip the coach) — mind ~300 stairs, ask for the mobility route.","Afternoon: public ferry from Circular Quay (a cheap scenic harbour cruise) or stroll Barangaroo for AC cafes and shops.","Evening: dinner in Circular Quay, The Rocks or Barangaroo."]},
   {d:"2027-03-05",t:"Coastal highlights by private car",items:["4-hr private coastal loop: Eastern Suburbs, Watsons Bay, Bondi — AC on demand, stop for a seaside lunch.","Rain/heat pivot: Darling Harbour or the city center for covered shopping, galleries, a long rest."]},
@@ -371,11 +372,25 @@ const PRECRUISE={
 };
 function preCruiseHtml(){
   const cards=PRECRUISE.days.map(x=>`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
-    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(PRECRUISE.hotel)}</div></div></div>
+    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||PRECRUISE.hotel)}</div></div></div>
     <ul class="pcul">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
   return `<div class="legband"><span class="num">0</span>Sydney · pre-cruise</div>
     <div class="callout">${esc(PRECRUISE.intro)}</div>${cards}
     <div class="callout">${esc(PRECRUISE.endnote)}</div>`;
+}
+const POSTCRUISE={
+ intro:"The voyage ends in Tokyo (Yokohama) with disembarkation on Apr 27. Any post-cruise nights in Tokyo and your flights home go here — tell me the details (nights, hotel, airline/flight numbers/times, Haneda HND or Narita NRT) and I'll add them as dated cards like the rest.",
+ days:[
+  {d:"2027-04-27",t:"Disembark · Tokyo (Yokohama)",sub:"Yokohama — end of the voyage",items:["Disembark the Riviera at Yokohama after the overnight in port.","Transfer to a Tokyo hotel (~45–90 min depending on area) if staying on, or straight to the airport if flying home today."]},
+  {d:"2027-04-27",t:"Fly home (or start a Tokyo stay)",sub:"Depart Tokyo · Haneda (HND) or Narita (NRT)",items:["Flight details to add: airline, flight numbers, times and which airport — tell me and I'll fill them in (I can pull them from your email if they're booked).","Staying in Tokyo post-cruise? Tell me how many nights and where and I'll insert dated cards before this one."]}
+ ]
+};
+function postCruiseHtml(){
+  const cards=POSTCRUISE.days.map(x=>`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
+    <div class="dmain"><h3>${esc(x.t)}</h3><div class="times">${esc(x.sub||"")}</div></div></div>
+    <ul class="pcul">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  return `<div class="legband"><span class="num">★</span>Tokyo · post-cruise</div>
+    <div class="callout">${esc(POSTCRUISE.intro)}</div>${cards}`;
 }
 function pickFor(d){try{return (typeof PICKS!=="undefined"&&PICKS[d])||null}catch(e){return null}}
 function excFor(d){try{return (typeof EXC!=="undefined"&&EXC[d])||null}catch(e){return null}}
@@ -577,6 +592,7 @@ function renderPlan(){
     html+=`<div class="day"><div class="row"><div class="chip"><span class="wd">${wd(x.d)}</span><span class="dy">${dayNum(x.d)}</span></div>
       ${head}</div>${x.sea?seaPlannerHtml(x):plannerHtml(x)}</div>`;
   });
+  html+=postCruiseHtml();
   el.innerHTML=html;wirePlanners(el);
 }
 
@@ -598,7 +614,7 @@ function renderInfo(){
     <ul>
       <li><b>Dec 22, 2026</b> — Specialty dining reservations open</li>
       <li><b>7 days before sailing</b> — last day to book shore excursions, dining &amp; drink packages online</li>
-      <li><b>Mar 2, 2027</b> — fly to Sydney (5 nights pre-cruise)</li>
+      <li><b>Mar 1, 2027</b> — fly to Sydney (Delta 355/41 via LAX; arrive Wed Mar 3, 4 nights pre-cruise)</li>
       <li><b>Apr 27, 2027</b> — disembark Tokyo (Yokohama); then Japan days / optional Hawaii</li>
       <li><b>By Fri May 7, 2027</b> — home before Mother's Day (Sun May 9)</li>
     </ul></div>
